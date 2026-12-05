@@ -4,7 +4,7 @@ export const fighter = {
   id: 'eid', name: 'Eid', role: 'Robot girl', color: '#79e5de',
   description: 'A robot girl with orange pigtails, a green visor, and a scythe that folds away between swings.',
   special: 'Pulse Shot', specialDescription: 'Tap B or L to fire her blaster. Hold it to teleport and swing her scythe.',
-  speed: 9.8, jump: 14.2, weight: 0.84, power: 0.9, size: 0.96,
+  speed: 9.8, jump: 16.98, weight: 0.84, power: 0.9, size: 0.96,
   moves: { light: 'eidCombo', tap: 'eidShot', hold: 'eidScythe', super: 'eidSpin' },
 };
 

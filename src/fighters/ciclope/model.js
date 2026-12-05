@@ -130,7 +130,7 @@ export function draw(renderer, fighter, position, time, options) {
     const pitch = guarding ? -1.26 : -.26 - stride * side * .46 - rise * .33 - recovery * 1.27 - gesture - (pose ? .45 : 0);
     const reach = side * (.276 + (pose ? .384 : 0) + (clubHand ? windup * .4 : cast * .48));
     const hand = joint(body, [side * .525, 1.822, .027], [pitch, side * gesture * .16, reach]);
-    renderer.parts(arm, hand, flash);
+    renderer.parts(arm, options.reachLedge?.(hand, side, .72) ?? hand, flash);
     if (clubHand) {
       renderer.parts(club, joint(hand, [-.119, -.728, .146], [-pitch - .28 - smash * 1.08, 0, .28 + smash * .86]), flash);
     } else if (!lasso || !attack.fired || age > .76) {

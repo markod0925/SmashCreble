@@ -6,7 +6,7 @@ export const fighter = {
   id: 'shark-67', name: '67', role: 'Radio shark', color: '#75bfff',
   description: 'A blue shark with a retro boombox and a red briefcase full of snakes.',
   special: 'Briefcase Swing', specialDescription: 'Tap B or L to throw the tethered briefcase. Hold it to unleash 67 venomous snakes.',
-  speed: 7, jump: 12.7, weight: 1.16, power: 1.09, size: 1.08,
+  speed: 7, jump: 14.45, weight: 1.16, power: 1.09, size: 1.08,
   moves: { light: 'sharkCombo', tap: 'sharkBriefcase', hold: 'sharkVenom', super: 'sharkDance' },
 };
 

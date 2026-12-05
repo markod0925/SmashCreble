@@ -2,7 +2,7 @@ export const fighter = {
   id: 'funny-kings', name: 'Funny Kings', role: 'Two-faced royalty', color: '#bf88dd',
   description: 'Two grinning kings share one suit, one blade arm, and a glove-topped hand bomb.',
   special: 'Tomato Toss', specialDescription: 'Tap B or L to throw a splattering tomato. Hold it to launch a midrange fan of blades.',
-  speed: 7.35, jump: 12.75, weight: 1.11, power: 1.08, size: 1.06,
+  speed: 7.35, jump: 14.94, weight: 1.11, power: 1.08, size: 1.06,
   moves: { light: 'kingsSlaps', tap: 'kingsTomato', hold: 'kingsBlades', super: 'kingsFinale' },
 };
 

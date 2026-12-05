@@ -324,7 +324,7 @@ struct Fight::Engine {
 };
 
 static_assert(offsetof(MatchFrame, mobDefeated) == sizeof(float) * 32);
-static_assert(sizeof(MatchFrame) == sizeof(float) * 34);
+static_assert(sizeof(MatchFrame) == sizeof(float) * 38);
 
 Fight::Fight(const ModuleSource* modules, size_t moduleCount, const Geometry* geometry, size_t geometryCount,
     const Pose* clonePoses, size_t clonePoseCount)

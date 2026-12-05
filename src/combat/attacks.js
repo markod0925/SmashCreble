@@ -58,12 +58,13 @@ function startAttack(player, type, input, match, borrowed = null) {
     attack = { type: 'recovery', duration: 0.48, from: 0.05, until: 0.3, range: 1.5, vertical: 1.9, damage: 7, force: 7, x: facing * 0.25, y: 1, lift: 4, all: true };
   } else {
     const heavy = type === 'heavy';
+    const light = player.fighter.lightAttack;
     attack = {
       type, duration: heavy ? 0.55 : 0.31, from: heavy ? 0.15 : 0.085, until: heavy ? 0.3 : 0.19,
       range: up ? 1.42 : (heavy ? 2.15 : 1.68) * player.fighter.size,
       vertical: up ? 2.5 : 1.22, offset: up ? 1.05 : down ? -0.58 : 0,
-      damage: (heavy ? 13 + charge * 9 : 6.5) * player.fighter.power,
-      force: heavy ? 12 + charge * 11 : 6, x: up ? facing * 0.42 : facing,
+      damage: (heavy ? 13 + charge * 9 : light?.damage ?? 6.5) * player.fighter.power,
+      force: heavy ? 12 + charge * 11 : light?.force ?? 6, x: up ? facing * 0.42 : facing,
       y: up ? 1 : down && !player.grounded ? -0.6 : 0.54, lift: up ? 5 : 3, all: up,
     };
   }

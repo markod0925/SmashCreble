@@ -4,7 +4,7 @@ export const fighter = {
   id: 'vidarr', name: 'Vidarr', role: 'Frost gorgon', color: '#6bd5aa',
   description: 'A hovering gorgon in a purple gown, with black hair and six green serpents.',
   special: 'Flying Fangs', specialDescription: 'Tap B or L to launch snake heads. Hold it to send out serpents that bite and knock back a rival.',
-  speed: 7.1, jump: 12.8, weight: 1.09, power: 1.08, size: 1.04,
+  speed: 7.1, jump: 14.81, weight: 1.09, power: 1.08, size: 1.04,
   moves: { light: 'vidarrBites', tap: 'vidarrHeads', hold: 'vidarrCoils', super: 'vidarrFrost' },
 };
 

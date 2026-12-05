@@ -2,7 +2,7 @@ export const fighter = {
   id: 'maestra', name: 'Maestra', role: 'Sonic teacher', color: '#78a7fd',
   description: 'A wide-eyed teacher with a wooden ruler, a piercing shout, and a mighty shove.',
   special: 'Ruler Strike', specialDescription: 'Tap B or L to swing a wooden ruler. Hold it to send a shout across the arena.',
-  speed: 7.15, jump: 12.95, weight: 1.08, power: 1.07, size: 1.03,
+  speed: 7.15, jump: 15.23, weight: 1.08, power: 1.07, size: 1.03,
   moves: { light: 'maestraHairPull', tap: 'maestraRuler', hold: 'maestraShout', super: 'maestraShove' },
 };
 

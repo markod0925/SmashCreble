@@ -93,7 +93,8 @@ test('the starting spikes damage players and a jump clears the first pit', () =>
   assert.ok(player.damage > 0 && player.vy > 0);
   Object.assign(player, { x: arrival.right - .3, y: arrival.y, vx: player.fighter.speed, vy: 0, grounded: arrival, hitstun: 0 });
   tickMatch(match, new Map([[player.slot, { x: 1, y: 0, jumpPressed: true }]]));
-  for (let step = 0; step < 110; step++) tickMatch(match, new Map([[player.slot, { x: 1, y: 0 }]]));
+  const forward = new Map([[player.slot, { x: 1, y: 0 }]]);
+  for (let step = 0; step < 2 / rules.step && !player.grounded; step++) tickMatch(match, forward);
   assert.equal(player.grounded?.id, 'trail-0');
   assert.equal(match.adventure.enemies.length, 1);
 });

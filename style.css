@@ -156,8 +156,8 @@ h1 span:nth-child(2) { color: var(--mint); }
 .player-tag.dancing { color: #ffc891; }
 .player-tag.frozen { color: #b4efff; }
 .player-tag.dazed { color: #ffdc8a; }
-.player-tag.offscreen-left::before { content: '‹ '; }
-.player-tag.offscreen-right::after { content: ' ›'; }
+.player-tag.offscreen { z-index: 4; max-width: 16%; overflow: hidden; text-overflow: ellipsis; border: 1px solid var(--player); border-radius: 4px; background: #172534; }
+.player-tag.offscreen::before { content: ''; display: inline-block; vertical-align: middle; width: 9px; height: 9px; margin-right: 5px; background: var(--player); clip-path: polygon(15% 0, 100% 50%, 15% 100%); transform: rotate(var(--arrow-angle)); }
 .enemy-tag { border-bottom: 1px solid var(--player); }
 
 dialog { width: min(590px, calc(100vw - 48px)); padding: 23px 25px 25px; border: 1px solid #697d82; border-top: 3px solid var(--mint); background: #19232b; color: var(--ink); box-shadow: 0 22px 80px #000a; }

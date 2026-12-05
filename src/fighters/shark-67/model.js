@@ -137,7 +137,7 @@ export function draw(renderer, fighter, position, time, options) {
     const props = side > 0 ? -.96 * cast - .5 * venom : -.76 - .46 * beat - .69 * groove - 1.26 * cueDance;
     const pitch = guarding ? -1.19 : props - side * stride * .39 - jump * .31 - recovery * .92;
     const hand = attach(body, [side * .461, 1.801, -.001], [pitch, 0, side * (.29 + (pose ? .19 : 0))]);
-    renderer.parts(arm, hand, flash);
+    renderer.parts(arm, options.reachLedge?.(hand, side, .695) ?? hand, flash);
     if (side < 0) {
       renderer.parts(radio, attach(hand, [-.051, -.772, .136], [-pitch - .12, 0, .3]), flash);
     } else if (!caseAway) {

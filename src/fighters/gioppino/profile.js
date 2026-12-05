@@ -2,7 +2,7 @@ export const fighter = {
   id: 'gioppino', name: 'Gioppino', role: 'Zombie brawler', color: '#a9db76',
   description: 'A green, stitched zombie with a crooked haircut and a pocketful of cartoon brains.',
   special: 'Zombie Bite', specialDescription: 'Tap B or L to turn a rival into a zombie for five seconds. Hold it to throw brains.',
-  speed: 7.1, jump: 12.9, weight: 1.14, power: 1.08, size: 1.08,
+  speed: 7.1, jump: 14.77, weight: 1.14, power: 1.08, size: 1.08,
   moves: { light: 'gioppinoCombo', tap: 'gioppinoBite', hold: 'gioppinoBrains', super: 'gioppinoClones' },
 };
 

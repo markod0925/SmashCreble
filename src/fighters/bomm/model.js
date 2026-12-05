@@ -21,7 +21,9 @@ import { drawCapsBomb } from '../nurofen-caps/model.js';
 import { stenchEffect } from '../incantus/model.js';
 import { drawBorrowedBlade } from '../olivar/model.js';
 import { drawGasCloud } from '../packman/model.js';
+import { drawWaterThrust } from '../papa/model.js';
 import { drawFlyingTongue } from '../pinco-palino/model.js';
+import { drawRamenBeam } from '../ramen/model.js';
 import { drawBorrowedSteelSword } from '../super-libro-girl/model.js';
 import { drawStompCracks } from '../zunchy/model.js';
 
@@ -131,6 +133,8 @@ export function draw(renderer, fighter, position, time, options) {
   if (attack.borrowed && attack.type === 'killyClaws') drawClawSwipe(renderer, position, facing, attack, size);
   if (attack.borrowed && attack.type === 'mimoraGuardSlash') drawGuardSlash(renderer, position, facing, attack, size);
   if (attack.borrowed && attack.type === 'markokStaff') drawStaffArc(renderer, position, facing, attack, size);
+  if (attack.borrowed && attack.type === 'ramenEggRay') drawRamenBeam(renderer, transformPoint(body, [0, -.27, .9]), x, attack, size);
+  if (attack.borrowed && attack.type === 'papaThrust') drawWaterThrust(renderer, transformPoint(body, [0, -.19, .93]), facing, attack, size);
   if (attack.borrowed && attack.type === 'pincoTongue') drawFlyingTongue(renderer, transformPoint(body, [0, -.19, .93]), position, attack, size);
   if (attack.borrowed && attack.type === 'dragonBallNavelLaser') {
     drawNavelBeam(renderer, transformPoint(body, [0, -.41, .84]), x, attack, size);

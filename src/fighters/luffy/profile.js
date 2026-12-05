@@ -7,7 +7,7 @@ export const fighter = {
   id: 'luffy', name: 'Luffy', role: 'Rubber brawler', color: '#ed6055',
   description: 'A straw-hatted fighter who stretches his limbs to land hits across the arena.',
   special: 'Headbutt', specialDescription: 'Tap B or L for a headbutt. Hold it for a long-range Gum-Gum Punch.',
-  speed: 8.05, jump: 13.5, weight: 1.01, power: 1.04, size: 1.02,
+  speed: 8.05, jump: 16.56, weight: 1.01, power: 1.04, size: 1.02,
   moves: { light: 'luffyCombo', tap: 'luffyHeadbutt', hold: 'luffyGumGum', super: 'luffyRubberDance' },
 };
 

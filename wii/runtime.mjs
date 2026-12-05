@@ -29,7 +29,7 @@ const renderer = {
   },
   drawClone(fighter, position, time, options) {
     if (this.modelTransform || !this.clones.has(fighter) || options.attack || options.flash || options.wobble ||
-        options.danceTime != null || options.zombie || options.guarding || options.charging) return false;
+        options.danceTime != null || options.zombie || options.guarding || options.charging || options.ledgeGrip) return false;
     const pose = clonePoseIndex(fighter.id, options.facing, options.airborne, options.running, time);
     if (pose < 0) return false;
     globalThis.wiiDrawClone(pose, ...position);
@@ -109,7 +109,8 @@ globalThis.wiiAdvance = (steps, dt) => {
     const tag = tags[index];
     const i = 4 + player.slot * 7;
     frame.set([player.damage, player.stocks, player.shield, tag && player.stocks && player.respawn <= 0 ? 1 : 0,
-      tag?.[0] ?? 0, tag?.[1] ?? 0, player.guarding ? 1 : 0], i);
+      tag?.label[0] ?? 0, tag?.label[1] ?? 0, player.guarding ? 1 : 0], i);
+    frame[34 + player.slot] = tag?.body[1] ?? 0;
   });
   if (match.mobSmash) frame.set([match.mobSmash.defeated, match.mobSmash.totalEnemies], 32);
 };

@@ -2,7 +2,7 @@ export const fighter = {
   id: 'beina', name: 'Beina', role: 'Banana acrobat', color: '#ffda68',
   description: 'A walking banana with quick feet and a spare banana ready to throw.',
   special: 'Peel Flip', specialDescription: 'Tap B or L to peel and flip. Hold it to throw bananas.',
-  speed: 9.8, jump: 14.2, weight: 0.84, power: 0.9, size: 0.96,
+  speed: 9.8, jump: 17.4, weight: 0.84, power: 0.9, size: 0.96,
   moves: { light: 'beinaCombo', tap: 'beinaFlip', hold: 'beinaThrow', super: 'beinaBarrage' },
 };
 

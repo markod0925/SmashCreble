@@ -4,7 +4,7 @@ export const fighter = {
   id: 'dragon-boy', name: 'Dragon Boy', role: 'Scaled striker', color: '#80de8d',
   description: 'A grinning dragon with green scales, orange back spines, and a pointed tail.',
   special: 'Flame Breath', specialDescription: 'Tap B or L to breathe fire. Hold it to launch back spines.',
-  speed: 8.2, jump: 13.4, weight: 1, power: 1, size: 1,
+  speed: 8.2, jump: 16.35, weight: 1, power: 1, size: 1,
   moves: { light: 'dragonClaw', tap: 'dragonFlame', hold: 'dragonSpines', super: 'dragonScales' },
 };
 

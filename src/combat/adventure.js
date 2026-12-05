@@ -42,12 +42,14 @@ export function constrainToEncounter(player, match) {
   if (match.adventure.campaign) {
     const left = match.arena.platforms[0].left + .45;
     if (player.x < left) {
+      player.ledge = null;
       player.x = left;
       player.vx = Math.max(0, player.vx);
     }
   }
   const gate = encounterGate(match);
   if (gate === undefined || player.x < gate - .35) return;
+  player.ledge = null;
   player.x = gate - .35;
   player.vx = Math.min(0, player.vx);
 }

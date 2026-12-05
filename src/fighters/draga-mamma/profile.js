@@ -12,7 +12,7 @@ export const fighter = {
   id: 'draga-mamma', name: 'Draga Mamma', role: 'Potion witch', color: '#a592f1',
   description: 'A cheerful witch in a tall purple hat, with a sparking wand and a bottle of unpredictable potion.',
   special: 'Wand Spell', specialDescription: 'Tap B or L to cast one spell. Hold it to cast two. Her Superstar potion has six random effects.',
-  speed: 7.83, jump: 13.26, weight: .97, power: 1.04, size: .99,
+  speed: 7.83, jump: 16.02, weight: .97, power: 1.04, size: .99,
   moves: { light: 'dragaFaceWipe', tap: 'dragaSpell', hold: 'dragaDoubleSpell', super: 'dragaPotion' },
 };
 

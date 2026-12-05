@@ -6,6 +6,7 @@ export function knockOut(player, match) {
   if (!(match.adventure?.campaign && player.team === 'party')) player.stocks -= 1;
   player.respawn = .87;
   player.attack = null;
+  player.ledge = null;
   if (match.superstar?.holder === player) match.superstar.holder = null;
   match.events.push({
     type: 'ko', x: match.adventure ? player.x : clamp(player.x, -14, 14),

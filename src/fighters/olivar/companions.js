@@ -70,9 +70,9 @@ export function advanceCompanions(owner, match, dt) {
     const dx = target.x + Math.cos(angle) * radius;
     const dy = target.y + bodyCenter(target, match) + Math.sin(angle) * radius * .74;
     const distance = moveToward(unit, dx, dy, 8.9 + index * .55, dt);
-    if (!circling && distance < .48 && strike(owner, target, { damage: 3, force: 2.7, x: unit.facing, y: .2, lift: .38 }, match)) {
-      unit.cooldown = 1.4;
-      assault.hitCooldown = .34;
+    if (!circling && distance < .48 && strike(owner, target, { damage: 2.5, force: 2.2, x: unit.facing, y: .2, lift: .38 }, match)) {
+      unit.cooldown = 2.15;
+      assault.hitCooldown = .54;
     }
   }
 }

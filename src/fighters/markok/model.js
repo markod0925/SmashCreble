@@ -165,7 +165,7 @@ export function draw(renderer, fighter, position, time, options) {
     const armPitch = (guarding ? -1.29 : -.34) - side * stride * .66 - .29 * rise - strikeArm - .83 * recover - .94 * fire - 1.22 * reach + .47 * snap;
     const hand = joint(body, [side * .445, 1.743, -.014], [armPitch, side * (.16 + .36 * windup),
       side * (.48 + (pose ? .39 : 0) + .46 * fire + .42 * reach + .48 * windup)]);
-    renderer.parts(arm, hand, flash);
+    renderer.parts(arm, options.reachLedge?.(hand, side, .544) ?? hand, flash);
     if (lead && striking) renderer.parts(staff, joint(hand, [0, -.568, .117], [-armPitch - .2, side * .16, side * (.73 + 1.7 * swing - 1.3 * windup)]), flash);
     if (lead && casting && age < attack.from && fire > .08) {
       const tip = transformPoint(hand, [0, -.612, .174]);

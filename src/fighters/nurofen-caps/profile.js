@@ -2,7 +2,7 @@ export const fighter = {
   id: 'nurofen-caps', name: 'Nurofen Caps', role: 'Capsule caster', color: '#f26b59',
   description: 'A red capsule that shoots vitamin C, tosses bombs, and summons four smaller copies.',
   special: 'Mini Bomb', specialDescription: 'Tap B or L to toss a small bomb. Hold it for a larger bomb with a wider blast.',
-  speed: 7.64, jump: 13.1, weight: 1.02, power: 1.04, size: 1.01,
+  speed: 7.64, jump: 15.54, weight: 1.02, power: 1.04, size: 1.01,
   moves: { light: 'capsVitamin', tap: 'capsBomb', hold: 'capsBigBomb', super: 'capsCloneSquad' },
   cloneLight: 'capsCloneSlap',
 };

@@ -2,7 +2,7 @@ export const fighter = {
   id: 'incantus', name: 'Incantus', role: 'Hypnotist', color: '#b5e581',
   description: 'A green hypnotist with stitched skin, violet eyes, and a pair of sparking antennae.',
   special: 'Ear Stench', specialDescription: 'Tap B or L to vent stench from his ears. Hold it to make rivals stagger.',
-  speed: 7.1, jump: 12.9, weight: 1.14, power: 1.08, size: 1.08,
+  speed: 7.1, jump: 15.08, weight: 1.14, power: 1.08, size: 1.08,
   moves: { light: 'incantusBump', tap: 'incantusStench', hold: 'incantusStagger', super: 'incantusChomp' },
 };
 

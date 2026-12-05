@@ -187,7 +187,7 @@ export function draw(renderer, fighter, position, time, options) {
     const armPitch = (guarding ? -1.32 : -.28 - .58 * side * stride - .26 * rise) - .82 * spell - .76 * gulp - 1.09 * spit - .59 * recover + .46 * raise +
       (lead ? .94 * windup - 1.84 * toss : -.48 * windup + .31 * toss);
     const hand = joint(body, [side * .421, 1.748, -.066], [armPitch, side * .17, side * (.62 + (pose ? .57 : 0) + .54 * spell + .27 * toss)]);
-    renderer.parts(arm, hand, flash);
+    renderer.parts(arm, options.reachLedge?.(hand, side, .617) ?? hand, flash);
     if (lead && throwing && !attack.fired && age >= .066) {
       const grip = transformPoint(hand, [0, -.671, .06]);
       const scale = size * (.43 + .66 * ease((age - .066) / .19));

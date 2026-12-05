@@ -2,7 +2,7 @@ export const fighter = {
   id: 'markok', name: 'Markok', role: 'Flame-cape fighter', color: '#f27c66',
   description: 'A purple-faced fighter with a tall red crest, blue fins, and a sweeping green cape.',
   special: 'Staff Strike', specialDescription: 'Tap B or L for a staff swing. Hold it to send a fire tornado across the stage.',
-  speed: 7.83, jump: 13.2, weight: 1.06, power: 1.07, size: 1.04,
+  speed: 7.83, jump: 15.61, weight: 1.06, power: 1.07, size: 1.04,
   moves: { light: 'markokCombo', tap: 'markokStaff', hold: 'markokTornado', super: 'markokCape' },
 };
 

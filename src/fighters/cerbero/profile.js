@@ -6,7 +6,7 @@ export const fighter = {
   id: 'cerbero', name: 'Cerbero', role: 'Three-headed hound', color: '#db9f66',
   description: 'A brown, three-headed dog with pointed ears and a very heavy sit.',
   special: 'Hairspray', specialDescription: 'Tap B or L to spray a cloud. Hold it to fire a rapid burst of teeth.',
-  speed: 7.74, jump: 13.1, weight: 1.13, power: 1.05, size: 1.04, bodyHalfWidth: .77,
+  speed: 7.74, jump: 15.12, weight: 1.13, power: 1.05, size: 1.04, bodyHalfWidth: .77,
   moves: { light: 'cerberoBites', tap: 'cerberoSpray', hold: 'cerberoTeeth', super: 'cerberoGiantSit' },
 };
 

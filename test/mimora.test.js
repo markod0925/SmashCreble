@@ -5,6 +5,7 @@ import { strike } from '../src/combat/hits.js';
 import { knockOut } from '../src/combat/knockout.js';
 import { createMatch, tickMatch } from '../src/combat/match.js';
 import { fighters, signatureAttacks } from '../src/fighters/index.js';
+import { featureNames, observeKirbi } from '../src/fighters/mimora/cpu-policy.js';
 import { fighterIdentity, mirrorTime } from '../src/fighters/mimora/mirror.js';
 import { mirrorSeconds } from '../src/fighters/mimora/profile.js';
 
@@ -102,4 +103,29 @@ test('A copied classic fighter keeps Kirbi’s inputs and a knockout restores th
   knockOut(mimora, match);
   assert.equal(mimora.fighter, original);
   assert.equal(mimora.mirror, null);
+});
+
+test('Kirbi’s attack model observes the copied move set and masks Mirror Form while transformed', () => {
+  const match = prepare('rivet');
+  const [mimora, rival] = match.fighters;
+  const observe = () => observeKirbi(mimora, rival, match, {
+    floor: mimora.grounded, dx: rival.x - mimora.x, dy: rival.y - mimora.y,
+  });
+  match.superstar.holder = mimora;
+  const original = observe();
+  assert.ok(original.legal.includes('super'));
+  assert.equal(original.features[featureNames.indexOf('holdProjectile')], 1);
+
+  activate(match);
+  const copied = observe();
+  assert.ok(copied.legal.includes('hold'));
+  assert.ok(!copied.legal.includes('super'));
+  assert.equal(copied.features[featureNames.indexOf('holdProjectile')], 0);
+  assert.ok(copied.features[featureNames.indexOf('mirrorRemaining')] > 0);
+
+  const mirrorMatch = prepare('mimora');
+  const [first, second] = mirrorMatch.fighters;
+  mirrorMatch.superstar.holder = first;
+  const mirror = observeKirbi(first, second, mirrorMatch, { floor: first.grounded, dx: second.x - first.x, dy: 0 });
+  assert.ok(!mirror.legal.includes('super'));
 });

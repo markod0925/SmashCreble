@@ -61,7 +61,8 @@ export function drawStandard(rig, renderer, fighter, position, time, options) {
     const punch = swing * (overhead ? 2.67 : twoArms ? 2.05 : leads ? 1.91 : .64);
     const zombieReach = options.zombie && !attack ? .83 : 0;
     const armAngle = guarding ? -1.15 : charging ? .48 : -step * side * .63 - punch - (pose && i === 0 ? .53 : .03) - zombieReach;
-    const arm = multiply(upper, transform([side * .65 * rig.wide, 1.86, 0], one, [armAngle, side * .12, side * (pose ? .28 : .2) - side * punch * .28]));
+    const shoulder = multiply(upper, transform([side * .65 * rig.wide, 1.86, 0], one, [armAngle, side * .12, side * (pose ? .28 : .2) - side * punch * .28]));
+    const arm = options.reachLedge?.(shoulder, side, .51) ?? shoulder;
     const stretch = leads ? 1 + swing * .22 : 1;
     renderer.parts(rig.arms[i], stretch === 1 ? arm : multiply(arm, transform(zero, [1, stretch, 1], zero)), flash);
   }

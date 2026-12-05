@@ -4,7 +4,7 @@ export const fighter = {
   id: 'mimora', name: 'Kirbi', role: 'Mirror guardian', color: '#73e2bc',
   description: 'An angular jade guardian with a folding visor, a bronze sword, and a kite shield.',
   special: 'Guard & Slash', specialDescription: 'Tap B or L to raise the shield and follow with a slash. Hold it to spit two bombs.',
-  speed: 7.69, jump: 13.1, weight: 1.1, power: 1.05, size: 1.02,
+  speed: 7.69, jump: 15.39, weight: 1.1, power: 1.05, size: 1.02,
   moves: { light: 'mimoraHeadbutt', tap: 'mimoraGuardSlash', hold: 'mimoraBombs', super: 'mimoraMirror' },
 };
 

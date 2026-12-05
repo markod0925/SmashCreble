@@ -39,8 +39,11 @@ import * as hoHoHo from './ho-ho-ho/profile.js';
 import * as killyWilly from './killy-willy/profile.js';
 import * as mimora from './mimora/profile.js';
 import * as markok from './markok/profile.js';
+import * as aaaa from './aaaa/profile.js';
+import * as ramen from './ramen/profile.js';
+import * as papa from './papa/profile.js';
 
-const roster = [rivet, bramble, vesper, kiln, dragonBoy, eid, incantus, beina, gangar, vi, bomm, gioppino, huuuuu, shark67, ingaInga, bid, olivar, packman, ciclope, vidarr, funnyKings, nuvol, ii, dragonball, luffy, maestra, nurofenCaps, pincoPalino, cheAddominali, budino, superLibroGirl, murenaMan, harriPotter, cerbero, zunchy, dragaMamma, maradona, hoHoHo, killyWilly, mimora, markok];
+const roster = [rivet, bramble, vesper, kiln, dragonBoy, eid, incantus, beina, gangar, vi, bomm, gioppino, huuuuu, shark67, ingaInga, bid, olivar, packman, ciclope, vidarr, funnyKings, nuvol, ii, dragonball, luffy, maestra, nurofenCaps, pincoPalino, cheAddominali, budino, superLibroGirl, murenaMan, harriPotter, cerbero, zunchy, dragaMamma, maradona, hoHoHo, killyWilly, mimora, markok, aaaa, ramen, papa];
 
 export const fighters = roster.map(({ fighter }) => fighter);
 export const signatureAttacks = Object.assign({}, ...roster.map(({ attacks }) => attacks));

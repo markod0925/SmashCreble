@@ -5,7 +5,7 @@ export const fighter = {
   id: 'che-addominali', name: 'Che Addominali!', role: 'Heavyweight boxer', color: '#f07556',
   description: 'A grinning boxer with red gloves, yellow trousers, and an acid rainstorm up his sleeve.',
   special: 'Triple Punch', specialDescription: 'Tap B or L for three punches at once. Hold it to unleash six punches in succession.',
-  speed: 7.2, jump: 12.85, weight: 1.13, power: 1.065, size: 1.04,
+  speed: 7.2, jump: 14.92, weight: 1.13, power: 1.065, size: 1.04,
   moves: { light: 'absJabs', tap: 'absTriple', hold: 'absBarrage', super: 'absAcidRain' },
 };
 

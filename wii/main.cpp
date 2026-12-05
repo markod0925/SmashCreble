@@ -141,6 +141,25 @@ void rect(float x, float y, float width, float height, uint32_t color) {
     GX_End();
 }
 
+void directionArrow(float x, float y, float dx, float dy, uint32_t color) {
+    const float length = std::hypot(dx, dy);
+    dx /= length;
+    dy /= length;
+    GX_Begin(GX_TRIANGLES, GX_VTXFMT0, 3);
+    GX_Position3f32(x + 6 * dx, y + 6 * dy, 0); GX_Color1u32(color);
+    GX_Position3f32(x - 4 * dx - 4 * dy, y - 4 * dy + 4 * dx, 0); GX_Color1u32(color);
+    GX_Position3f32(x - 4 * dx + 4 * dy, y - 4 * dy - 4 * dx, 0); GX_Color1u32(color);
+    GX_End();
+}
+
+std::array<float, 2> projectTag(float x, float y) {
+    guVector world{x, y, .5f};
+    guVector view;
+    guVecMultiply(camera, &world, &view);
+    return {320.0f + 320.0f * perspective[0][0] * view.x / -view.z,
+        240.0f - 240.0f * perspective[1][1] * view.y / -view.z};
+}
+
 const char* glyph(char character) {
     switch (character) {
     case '0': return "75557"; case '1': return "26227"; case '2': return "71747";
@@ -312,12 +331,16 @@ void renderMatch(const Fight& fight, size_t arena, const std::array<bool, 4>& hu
         std::snprintf(text, sizeof(text), humans[slot] ? "P%d" : "CPU%d", slot + 1);
         label(x + 7, 432, text, 1.75f, color);
         if (player.visible) {
-            guVector world{player.tagX, player.tagY, .5f};
-            guVector view;
-            guVecMultiply(camera, &world, &view);
-            const float screenX = 320.0f + 320.0f * perspective[0][0] * view.x / -view.z;
-            const float screenY = 240.0f - 240.0f * perspective[1][1] * view.y / -view.z;
-            if (screenX > 25 && screenX < 615 && screenY > 25 && screenY < 410) {
+            const auto [screenX, screenY] = projectTag(player.tagX, player.tagY);
+            const auto [bodyX, bodyY] = projectTag(player.tagX, frame.bodyY[slot]);
+            if (bodyX < 0 || bodyX > 640 || bodyY < 0 || bodyY > 480) {
+                const float markerX = std::clamp(bodyX, 37.0f, 603.0f);
+                const float markerY = std::clamp(bodyY, 62.0f, 407.0f);
+                rect(markerX - 18, markerY - 9, 36, 18, 0x101622eeu);
+                directionArrow(markerX - 9, markerY, bodyX - markerX, bodyY - markerY, color);
+                std::snprintf(text, sizeof(text), "P%d", slot + 1);
+                label(markerX, markerY - 5, text, 2, color);
+            } else if (screenX > 25 && screenX < 615 && screenY > 25 && screenY < 410) {
                 rect(screenX - 10, screenY - 2, 20, 14, 0x101622ddu);
                 std::snprintf(text, sizeof(text), "P%d", slot + 1);
                 label(screenX - 7, screenY, text, 2, color);

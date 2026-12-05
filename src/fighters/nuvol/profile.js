@@ -4,7 +4,7 @@ export const fighter = {
   id: 'nuvol', name: 'Nuvol', role: 'Storm cloud', color: '#a5b8d9',
   description: 'A hovering slate-gray cloud that brings rain, hail, ice, and lightning.',
   special: 'Hail Shower', specialDescription: `Tap B or L to drop hail below Nuvol. Hold it to freeze a rival for ${freezeSeconds} seconds.`,
-  speed: 7.3, jump: 13.35, airJumps: 3, weight: .96, power: 1.06, size: 1.06,
+  speed: 7.3, jump: 17.14, airJumps: 3, weight: .96, power: 1.06, size: 1.06,
   moves: { light: 'nuvolRain', tap: 'nuvolHail', hold: 'nuvolFreeze', super: 'nuvolStorm' },
 };
 

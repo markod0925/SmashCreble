@@ -29,6 +29,7 @@ struct MatchFrame {
     float time, countdown, finished, winner;
     std::array<FighterFrame, 4> fighters;
     float mobDefeated, mobTarget;
+    std::array<float, 4> bodyY;
 };
 
 struct Geometry {

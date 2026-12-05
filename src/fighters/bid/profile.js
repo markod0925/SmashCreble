@@ -2,7 +2,7 @@ export const fighter = {
   id: 'bid', name: 'Bid', role: 'Goblin summoner', color: '#a3e276',
   description: 'A spiky green goblin with oversized claws and a pack of tiny allies.',
   special: 'Flying Kicks', specialDescription: 'Tap B or L to leap into a pair of kicks. Hold it to call up to two goblins.',
-  speed: 7.7, jump: 13.1, weight: 1.03, power: 1.04, size: 1.06,
+  speed: 7.7, jump: 15.68, weight: 1.03, power: 1.04, size: 1.06,
   moves: { light: 'bidClaws', tap: 'bidKicks', hold: 'bidPair', super: 'bidHorde' },
 };
 

@@ -9,7 +9,7 @@ export const fighter = {
   id: 'maradona', name: 'Maradona', role: 'Football striker', color: '#f36962',
   description: 'A curly-haired footballer in a red kit and yellow boots who brings his own goal.',
   special: 'Bear Hug', specialDescription: 'Tap B or L to squeeze a nearby rival. Hold it to kick a football. His Superstar summons a goal for three blazing shots.',
-  speed: 8.1, jump: 13.1, weight: 1.06, power: 1.08, size: 1.01,
+  speed: 8.1, jump: 15.83, weight: 1.06, power: 1.08, size: 1.01,
   moves: { light: 'maradonaPunches', tap: 'maradonaHug', hold: 'maradonaKick', super: 'maradonaFireShots' },
 };
 

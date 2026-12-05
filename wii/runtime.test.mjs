@@ -45,9 +45,9 @@ test('Wii fills vacant slots with CPU fighters that can win a match', () => {
   let match;
   Graphics.prototype.battle = (current) => {
     match = current;
-    return current.fighters.map(({ x, y }) => [x, y, .5]);
+    return current.fighters.map(({ x, y }) => ({ label: [x, y + 3.94], body: [x, y + 1.55] }));
   };
-  const frame = new Float32Array(34);
+  const frame = new Float32Array(38);
   globalThis.wiiInit(new Float32Array(16).buffer, frame.buffer, new Float32Array(16).buffer);
   const tick = () => globalThis.wiiAdvance(1, rules.step);
   try {
@@ -86,9 +86,9 @@ test('Wii Mob Smash starts on every arena and reports shared progress without wr
   let match;
   Graphics.prototype.battle = (current) => {
     match = current;
-    return current.fighters.map(({ x, y }) => [x, y, .5]);
+    return current.fighters.map(({ x, y }) => ({ label: [x, y + 3.94], body: [x, y + 1.55] }));
   };
-  const frame = new Float32Array(34);
+  const frame = new Float32Array(38);
   globalThis.wiiInit(new Float32Array(16).buffer, frame.buffer, new Float32Array(16).buffer);
   const tick = () => globalThis.wiiAdvance(1, rules.step);
   try {
@@ -105,13 +105,13 @@ test('Wii Mob Smash starts on every arena and reports shared progress without wr
         assert.deepEqual(match.mobSmash.party.map(({ slot }) => slot), [0, 2, 3]);
         assert.equal(match.mobSmash.enemies.length, 3);
         assert.equal(frame[5 + 7], 0);
-        assert.deepEqual([...frame.slice(32)], [0, target]);
+        assert.deepEqual([...frame.slice(32, 34)], [0, target]);
         match.countdown = 0;
         for (let kos = 1; kos <= target; kos++) {
           const enemy = match.mobSmash.enemies[0];
           Object.assign(enemy, { grounded: null, y: arena.bounds.bottom - 1 });
           tick();
-          assert.deepEqual([...frame.slice(32)], [kos, target]);
+          assert.deepEqual([...frame.slice(32, 34)], [kos, target]);
           assert.equal(frame[2], Number(kos === target));
         }
       }
@@ -146,7 +146,7 @@ test('Wii controls activate and render the Web roster moves', () => {
     meshes++;
   };
   const inputs = new Float32Array(16);
-  globalThis.wiiInit(inputs.buffer, new Float32Array(34).buffer, matrix.buffer);
+  globalThis.wiiInit(inputs.buffer, new Float32Array(38).buffer, matrix.buffer);
   const tick = (held = 0, pressed = 0, steps = 1) => {
     inputs.set([0, 0, held, pressed]);
     globalThis.wiiAdvance(steps, steps * rules.step);
@@ -201,7 +201,7 @@ test('Wii renders every dynamic arena, including fighters caught in the folding 
     return draw.call(this, current, ...args);
   };
   const matrix = new Float32Array(16);
-  globalThis.wiiInit(new Float32Array(16).buffer, new Float32Array(34).buffer, matrix.buffer);
+  globalThis.wiiInit(new Float32Array(16).buffer, new Float32Array(38).buffer, matrix.buffer);
   let rendered;
   globalThis.wiiMesh = (index, ...style) => {
     assert.ok(Object.keys(shapes)[index]);

@@ -45,7 +45,7 @@ export class BattleEffects {
         this.effects.push({ ...event, type: 'blastFlash', lifetime: .32, age: 0 });
         this.shake = Math.max(this.shake, Math.min(.26, event.strength * .066));
       }
-      const count = { ko: 33, hit: 13, block: 8, break: 16, jump: 5, special: 15, superstar: 20, blink: 14, chomp: 17, laser: 8, cloneIn: 8, clonePop: 11, explosion: 22, zombieBite: 12, bandageBind: 10, coffinBurst: 18, poison: 9, lanceThrow: 5, swordSlash: 12, bladeVolley: 15, frost: 14, frostBite: 19, serpentBind: 10, shove: 10, potion: 16, fireKick: 10, hugSqueeze: 10, capeSnare: 14, giftPop: 12 }[event.type] ?? 0;
+      const count = { ko: 33, hit: 13, block: 8, break: 16, jump: 5, special: 15, superstar: 20, blink: 14, chomp: 17, laser: 8, cloneIn: 8, clonePop: 11, explosion: 22, zombieBite: 12, bandageBind: 10, coffinBurst: 18, poison: 9, lanceThrow: 5, swordSlash: 12, bladeVolley: 15, frost: 14, frostBite: 19, serpentBind: 10, shove: 10, potion: 16, fireKick: 10, hugSqueeze: 10, capeSnare: 14, waterSplash: 18, giftPop: 12 }[event.type] ?? 0;
       const lifetime = event.type === 'ko' ? .75 : .35;
       const force = event.type === 'ko' ? 8 : event.type === 'hit' ? 5 : event.type === 'explosion' ? 3 + event.strength : 2.7;
       for (let i = 0; i < count; i++) {

@@ -2,7 +2,7 @@ export const fighter = {
   id: 'ho-ho-ho', name: 'Ho-Ho-Ho', role: 'Sleigh rider', color: '#fa625f',
   description: 'A red-capped gift thrower with a golden sack and a team of flying sleighs.',
   special: 'Gift Toss', specialDescription: 'Tap B or L to throw a gift. Hold it to send one sleigh ahead. His Superstar sends three sleighs, one to each side and one straight up.',
-  speed: 7.18, jump: 12.7, weight: 1.16, power: 1.08, size: 1.05,
+  speed: 7.18, jump: 14.5, weight: 1.16, power: 1.08, size: 1.05,
   moves: { light: 'hoHoHoCombo', tap: 'hoHoHoGift', hold: 'hoHoHoSleighRide', super: 'hoHoHoSleighStorm' },
 };
 

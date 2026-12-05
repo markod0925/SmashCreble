@@ -4,7 +4,7 @@ export const fighter = {
   id: 'budino', name: 'Budino', role: 'Jelly blaster', color: '#e7bd94',
   description: 'A wobbly pudding with a red bow tie, two energy blasters, and a deep reserve of shots.',
   special: '5K Blaster', specialDescription: 'Tap B or L for the quick 5K. Hold it for the stronger 20K. The Superstar loads 800 rounds for wider bursts.',
-  speed: 7.6, jump: 13.1, weight: 1.035, power: 1.04, size: 1.02,
+  speed: 7.6, jump: 15.2, weight: 1.035, power: 1.04, size: 1.02,
   moves: { light: 'budinoCombo', tap: 'budinoFiveK', hold: 'budinoTwentyK', super: 'budinoReserve' },
 };
 

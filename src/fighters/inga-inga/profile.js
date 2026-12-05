@@ -2,7 +2,7 @@ export const fighter = {
   id: 'inga-inga', name: 'Inga inga', role: 'Armored guard', color: '#92c4ef',
   description: 'A grinning guard in steel armor and blue trousers, armed with a lance and a sheathed sword.',
   special: 'Draw & Slash', specialDescription: 'Tap B or L to draw the sword and slash. Hold it to throw a lance.',
-  speed: 7.2, jump: 12.6, weight: 1.18, power: 1.1, size: 1.05,
+  speed: 7.2, jump: 14.57, weight: 1.18, power: 1.1, size: 1.05,
   moves: { light: 'ingaHeadbutt', tap: 'ingaSword', hold: 'ingaLance', super: 'ingaBladeStorm' },
 };
 

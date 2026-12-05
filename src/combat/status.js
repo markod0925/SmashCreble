@@ -106,6 +106,7 @@ export function releaseCapture(attack, target) {
 
 export function interruptAttack(player) {
   if (isSuperAttacking(player)) return false;
+  player.ledge = null;
   player.attack = null;
   player.charge = 0;
   player.charging = false;

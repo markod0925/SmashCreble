@@ -4,7 +4,7 @@ export const fighter = {
   id: 'ciclope', name: 'Ciclope', role: 'One-eyed giant', color: '#e4ab64',
   description: 'A grinning giant in a rough brown tunic, with a red eye, a wooden club, and a coiled lasso.',
   special: 'Club Smash', specialDescription: 'Tap B or L for an overhead club strike. Hold it to release a gas cloud.',
-  speed: 6.8, jump: 12.3, weight: 1.23, power: 1.13, size: 1.09,
+  speed: 6.8, jump: 14.18, weight: 1.23, power: 1.13, size: 1.09,
   moves: { light: 'ciclopeLasso', tap: 'ciclopeClub', hold: 'ciclopeGas', super: 'ciclopeLaser' },
 };
 

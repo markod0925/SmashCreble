@@ -2,7 +2,7 @@ export const fighter = {
   id: 'gangar', name: 'Gangar', role: 'Fanged brute', color: '#c6a0fa',
   description: 'A purple creature with tall ears, glowing red eyes, and an oversized pair of jaws.',
   special: 'Lunge Bite', specialDescription: 'Tap B or L to lunge and bite. Hold it to fire twin eye beams.',
-  speed: 6.6, jump: 12.1, weight: 1.25, power: 1.2, size: 1.13,
+  speed: 6.6, jump: 13.95, weight: 1.25, power: 1.2, size: 1.13,
   moves: { light: 'gangarCombo', tap: 'gangarBite', hold: 'gangarLasers', super: 'gangarGulp' },
 };
 

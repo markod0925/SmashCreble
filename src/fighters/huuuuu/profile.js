@@ -4,7 +4,7 @@ export const fighter = {
   id: 'huuuuu', name: 'Huuuuu!!', role: 'Mummy', color: '#b8eaf9',
   description: 'A white and sky-blue mummy with a crooked smile and bandages that unwind on command.',
   special: 'Choking Puff', specialDescription: 'Tap B or L to release a foul cloud. Hold it to bind a rival for five seconds.',
-  speed: 7.1, jump: 12.9, weight: 1.14, power: 1.08, size: 1.08,
+  speed: 7.1, jump: 14.66, weight: 1.14, power: 1.08, size: 1.08,
   moves: { light: 'mummySlap', tap: 'mummyPuff', hold: 'mummyBind', super: 'mummySarcophagus' },
 };
 

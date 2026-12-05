@@ -2,7 +2,7 @@ export const fighter = {
   id: 'rivet', name: 'Rivet', role: 'Scrap engineer', color: '#51e2cf',
   description: 'A scrapyard mechanic with a rebuilt power glove and a habit of overcharging it.',
   special: 'Arc Bolt', secondary: 'bolt', specialDescription: 'Fires an electric bolt straight ahead.',
-  speed: 8.2, jump: 13.4, weight: 1, power: 1, size: 1,
+  speed: 8.2, jump: 16.24, weight: 1, power: 1, size: 1,
 };
 
 export const attacks = {

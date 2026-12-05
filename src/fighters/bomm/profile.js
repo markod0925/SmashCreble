@@ -4,7 +4,7 @@ export const fighter = {
   id: 'bomm', name: 'Bomm', role: 'Walking bomb', color: '#ffc174',
   description: 'A round, cheerful bomb with a sparking fuse and two quick feet.',
   special: 'Quick Bomb', specialDescription: 'Tap B or L to lob a bomb. Hold it to borrow a rival’s secondary attack for ten seconds.',
-  speed: 7.1, jump: 12.9, weight: 1.14, power: 1.08, size: 1.08,
+  speed: 7.1, jump: 14.86, weight: 1.14, power: 1.08, size: 1.08,
   bodyHalfWidth: .92,
   moves: { light: 'bommHeadbutts', tap: 'bommQuickBomb', hold: 'bommSteal', super: 'bommBurst' },
 };

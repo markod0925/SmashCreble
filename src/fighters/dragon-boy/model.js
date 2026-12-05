@@ -107,7 +107,7 @@ export function draw(renderer, fighter, position, time, options) {
     renderer.parts(leg, legRoot, flash);
     const armSwing = guarding ? -1.18 : -stride * side * .71 + rise * -.45 + side * .09;
     const armRoot = multiply(upper, transform([side * .47, 1.84, 0], one, [armSwing - strikeArm * 1.86 - recovery * 1.3 + spines * .64, strikeArm * .63, side * (.28 + burst * 1.52 + (pose ? .51 : 0)) - strikeArm * .58]));
-    renderer.parts(arm, armRoot, flash);
+    renderer.parts(arm, options.reachLedge?.(armRoot, side, .62) ?? armRoot, flash);
   }
 
   let tailRoot = multiply(upper, transform([0, 1.11, -.24], one, [-.25 - rise * .36 + kick * .42, -.56, 0]));

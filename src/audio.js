@@ -53,6 +53,7 @@ const soundEffects = {
   fireKick: [410, 82, .23, 'sawtooth', .09],
   hugSqueeze: [285, 105, .16, 'triangle', .12],
   capeSnare: [380, 154, .23, 'triangle', .105],
+  waterSplash: [740, 182, .29, 'triangle', .128],
   sleighBells: [1340, 665, .27, 'sine', .15],
   giftPop: [890, 450, .11, 'triangle', .1],
   block: [700, 450, .12, 'triangle', .09],

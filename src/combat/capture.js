@@ -58,9 +58,10 @@ function advanceCaughtRival(player, attack, match, { target, x, y }, index) {
   if (strike(player, target, hit, match)) {
     const hug = attack.captureStyle === 'hug';
     const cape = attack.captureStyle === 'cape';
-    const type = attack.sarcophagus ? 'coffinBurst' : hug ? 'hugSqueeze' : cape ? 'capeSnare' : 'chomp';
+    const dive = attack.captureStyle === 'dive';
+    const type = attack.sarcophagus ? 'coffinBurst' : hug ? 'hugSqueeze' : cape ? 'capeSnare' : dive ? 'waterSplash' : 'chomp';
     const height = attack.sarcophagus ? 1.35 : hug || cape ? 1.05 : 0;
-    const color = attack.sarcophagus ? '#c1f6ff' : hug ? '#ffd27e' : cape ? '#a4ed94' : '#ebc4ff';
+    const color = attack.sarcophagus ? '#c1f6ff' : hug ? '#ffd27e' : cape ? '#a4ed94' : dive ? '#a9ecff' : '#ebc4ff';
     match.events.push({ type, x: target.x, y: target.y + height, color });
   }
 }

@@ -141,7 +141,7 @@ export function draw(renderer, fighter, position, time, options) {
       - (weaponSide ? pulse(sweep) * 1.45 : .42 + throwSwing * 1.19);
     const splay = side * (.28 + .14 * Number(pose) + casting * 1.1 + (weaponSide ? pulse(sweep) * .67 : 0));
     const nearHand = joint(body, [side * .462, 1.864, 0], [pitch, 0, splay]);
-    renderer.parts(arm, nearHand, flash);
+    renderer.parts(arm, options.reachLedge?.(nearHand, side, .727) ?? nearHand, flash);
     if (weaponSide && (swordDrawn || (storm && !attack.fired))) {
       const blade = joint(nearHand, [.028, -.746, .133], [-pitch + .14 - pulse(sweep) * 1.35, -.1, -.23 - sweep * 2.6]);
       renderer.parts(sword, blade, flash);

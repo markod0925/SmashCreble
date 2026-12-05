@@ -2,7 +2,7 @@ export const fighter = {
   id: 'dragonball', name: 'DragonBall', role: 'Muscle brawler', color: '#f06767',
   description: 'A bare-chested brawler with a red headband, a sharp bite, and a laser in his belly button.',
   special: 'Navel Beam', specialDescription: 'Tap B or L to fire a navel laser. Hold it to summon a pair of smaller clones.',
-  speed: 7.4, jump: 13.15, weight: 1.12, power: 1.07, size: 1.03,
+  speed: 7.4, jump: 15.48, weight: 1.12, power: 1.07, size: 1.03,
   moves: { light: 'dragonBallBite', tap: 'dragonBallNavelLaser', hold: 'dragonBallClones', super: 'dragonBallBacteria' },
 };
 

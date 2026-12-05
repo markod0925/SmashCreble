@@ -4,7 +4,7 @@ export const fighter = {
   id: 'super-libro-girl', name: 'SuperLibroGirl', role: 'Spellbook knight', color: '#f4a64c',
   description: 'An orange spellbook knight with a pink sword, a green shield, and a flash of blinding light.',
   special: 'Steel Sword', specialDescription: 'Tap B or L to slash with the steel sword. Hold it for a much stronger swing.',
-  speed: 7.48, jump: 13.08, weight: 1.08, power: 1.09, size: 1.02,
+  speed: 7.48, jump: 15.71, weight: 1.08, power: 1.09, size: 1.02,
   moves: { light: 'libroHeel', tap: 'libroSword', hold: 'libroMightySlash', super: 'libroDazzle' },
 };
 

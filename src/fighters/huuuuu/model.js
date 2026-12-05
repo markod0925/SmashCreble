@@ -66,7 +66,7 @@ export function draw(renderer, fighter, position, time, options) {
     const palm = side === facing ? slap : 0;
     const armRoot = multiply(body, transform([side * .472, 1.78, 0], one,
       [armAngle - palm * 1.73, palm * .71, side * (.24 + (pose ? .93 : 0) + sealing * .79) - side * palm * .51]));
-    renderer.parts(arm, armRoot, flash);
+    renderer.parts(arm, options.reachLedge?.(armRoot, side, .649) ?? armRoot, flash);
     const legAngle = airborne ? side * .33 - rise * .42 : stride * side * .75;
     const legRoot = multiply(root, transform([side * .238, .914 - crouch * .39, 0], one, [legAngle, side * .1, side * .075]));
     renderer.parts(leg, legRoot, flash);

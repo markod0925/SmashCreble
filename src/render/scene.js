@@ -1,12 +1,15 @@
 import { rules } from '../combat/arena.js';
 import { encounterGate } from '../combat/adventure.js';
 import { isDancing } from '../combat/dance.js';
-import { bodySize, combatants } from '../combat/state.js';
+import { ledgePosition } from '../combat/ledge.js';
+import { bodyHalfWidth, bodySize, combatants } from '../combat/state.js';
 import { boundTime, captureProgress, capturingAttack, crushedTime, dazedTime, frozenTime, isZombie, shockedTime, sleepTime, slowTime } from '../combat/status.js';
 import { borrowedPower } from '../fighters/bomm/profile.js';
+import { drawBeardWrap } from '../fighters/aaaa/model.js';
 import { drawAcidRain } from '../fighters/che-addominali/model.js';
 import { drawBoundWrap, drawSarcophagus } from '../fighters/huuuuu/model.js';
 import { drawCapeWrap } from '../fighters/markok/model.js';
+import { diveMotion } from '../fighters/papa/profile.js';
 import { assaultRemaining } from '../fighters/olivar/companions.js';
 import { drawDanceSnake } from '../fighters/shark-67/model.js';
 import { drawIce, drawSerpentBind } from '../fighters/vidarr/model.js';
@@ -92,9 +95,11 @@ export class Graphics {
       const capture = capturingAttack(fighter, match);
       const progress = capture ? captureProgress(capture) : 0;
       const capeWrapped = capture?.captureStyle === 'cape';
-      const staysVisible = capeWrapped || capture?.captureStyle === 'hug';
+      const divingWithCaptor = capture?.captureStyle === 'dive' ? diveMotion(capture) : null;
+      const ownDive = fighter.attack?.captureStyle === 'dive' ? diveMotion(fighter.attack) : null;
+      const staysVisible = capeWrapped || capture?.captureStyle === 'hug' || divingWithCaptor;
       if (capture?.sarcophagus) drawSarcophagus(renderer, fighter, progress);
-      if (progress >= 1 && !staysVisible) {
+      if (divingWithCaptor?.underwater || (progress >= 1 && !staysVisible)) {
         if (!clone) tagPoints.push(null);
         continue;
       }
@@ -104,7 +109,11 @@ export class Graphics {
       const size = standingSize * (1 - shrink * .93);
       const crushed = crushedTime(fighter, match);
       const heightScale = crushed ? 1 - .82 * Math.min(1, crushed / (definition.deckCrush.duration * .67)) : 1;
-      if (!clone) tagPoints.push(renderer.project(fighter.x, fighter.y + 3.94 * size * heightScale, .5));
+      const drawY = fighter.y + (divingWithCaptor?.shift ?? 0);
+      if (!clone) tagPoints.push(ownDive?.underwater ? null : {
+        label: renderer.project(fighter.x, drawY + 3.94 * size * heightScale, .5),
+        body: renderer.project(fighter.x, drawY + 1.55 * size * heightScale, .5),
+      });
       if (!fighter.stocks || fighter.respawn > 0) continue;
       const depth = clone ? fighter.depth : pulledToMouth ? .21 + progress * .87 : .21;
       const shadowScale = (clone ? .5 : 1) * standingSize / fighter.fighter.size;
@@ -140,10 +149,11 @@ export class Graphics {
         companionAssault: fighter.companionAssault,
         companionRemaining: assaultRemaining(fighter, match),
         hungry: shrinkTime(fighter, match) > 0,
+        ledgeGrip: fighter.ledge?.climb === null ? ledgePosition(fighter.ledge) : null,
       };
       const drawModel = shock > 0
-        ? () => drawShockSkeleton(renderer, model, [fighter.x, fighter.y, depth], fighter.facing, shock)
-        : () => drawCharacter(renderer, model, [fighter.x + sway * .15, fighter.y + bounce, depth], poseTime, options);
+        ? () => drawShockSkeleton(renderer, model, [fighter.x, drawY, depth], fighter.facing, shock)
+        : () => drawCharacter(renderer, model, [fighter.x + sway * .15, drawY + bounce, depth], poseTime, options);
       if (crushed) {
         renderer.withModelTransform(transform([0, fighter.y * (1 - heightScale), 0], [1, heightScale, 1], zero), drawModel);
       } else drawModel();
@@ -151,6 +161,7 @@ export class Graphics {
       const bound = boundTime(fighter, match);
       if (bound > 0) {
         if (fighter.boundStyle === 'serpents') drawSerpentBind(renderer, [fighter.x, fighter.y, depth], size, poseTime);
+        else if (fighter.boundStyle === 'beard') drawBeardWrap(renderer, [fighter.x, fighter.y, depth], size, bodyHalfWidth(fighter, size), bound, poseTime);
         else drawBoundWrap(renderer, [fighter.x, fighter.y, depth], fighter.fighter, size, bound);
       }
       if (frozen) drawIce(renderer, [fighter.x, fighter.y, depth], size, frozen);

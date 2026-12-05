@@ -267,6 +267,7 @@ test('IUI! carries idle deck riders out while raised platforms stay safe', () =>
   assert.equal(jumper.grounded, null);
   tickMatch(match, jump);
   for (let i = 0; i < 125; i++) tickMatch(match, controls);
+  for (let i = 0; i < 1 / rules.step && !jumper.grounded; i++) tickMatch(match, controls);
   assert.equal(idle.stocks, rules.stocks - 1);
   assert.equal(jumper.stocks, rules.stocks);
   assert.equal(jumper.grounded, match.arena.platforms[0]);

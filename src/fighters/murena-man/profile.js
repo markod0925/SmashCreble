@@ -2,7 +2,7 @@ export const fighter = {
   id: 'murena-man', name: 'Murena Man', role: 'Moray blades', color: '#adc4cd',
   description: 'A gray moray with orange legs, snapping jaws, and serrated blades for arms.',
   special: 'Flame Jet', specialDescription: 'Tap B or L to breathe fire. Hold it to whirl both arm blades around you.',
-  speed: 7.78, jump: 13.2, weight: 1.05, power: 1.07, size: 1.03,
+  speed: 7.78, jump: 15.76, weight: 1.05, power: 1.07, size: 1.03,
   moves: { light: 'murenaBite', tap: 'murenaFlame', hold: 'murenaWhirl', super: 'murenaBombSalvo' },
 };
 

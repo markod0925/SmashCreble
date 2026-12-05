@@ -4,7 +4,7 @@ import { fighter, mirrorSeconds } from './profile.js';
 export const fighterIdentity = (player) => player.mirror?.original ?? player.fighter;
 export const mirrorTime = (player, match) => Math.max(0, match.time - (player.mirror?.until ?? match.time) - 1e-9);
 
-export function mirrorRival(player, match) {
+export function mirrorTarget(player, match) {
   let nearest;
   let distance = Infinity;
   for (const rival of match.fighters) {
@@ -14,6 +14,11 @@ export function mirrorRival(player, match) {
     nearest = rival.fighter;
     distance = gap;
   }
+  return nearest;
+}
+
+export function mirrorRival(player, match) {
+  const nearest = mirrorTarget(player, match);
   if (!nearest) return;
   const moves = nearest.moves ?? { light: 'light', tap: nearest.secondary, hold: 'heavy' };
   player.mirror = { original: player.fighter, until: match.time - mirrorSeconds };

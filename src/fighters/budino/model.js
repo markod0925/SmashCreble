@@ -98,7 +98,7 @@ export function draw(renderer, fighter, position, time, options) {
     const pitch = (guarding ? -1.22 : -.33 - side * stride * .66 - .44 * rise) - 1.26 * recover - .97 * loading +
       (lead ? -1.77 * punch - 1.01 * aim + .56 * recoil : -.38 * aim);
     const shoulder = joint(body, [side * .681, 1.597, -.028], [pitch, side * (.10 + .19 * punch), side * (.47 + .71 * loading + (pose ? .64 : 0))]);
-    renderer.parts(arm, shoulder, flash);
+    renderer.parts(arm, options.reachLedge?.(shoulder, side, .588) ?? shoulder, flash);
     if (firing && lead) {
       const muzzle = transformPoint(shoulder, [0, -.629, .134]);
       const width = (heavy ? 1.03 : .74) * size;

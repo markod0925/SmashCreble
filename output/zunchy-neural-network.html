@@ -1,0 +1,144 @@
+<div id="zunchy-network" lang="it">
+  <h2>Rete neurale di Zunchy</h2>
+  <ol class="zunchy-layers" aria-label="Strati della rete">
+    <li><span>18 ingressi</span><span class="text-small text-muted">Stato del combattimento</span></li>
+    <li class="zunchy-arrow" aria-hidden="true">→</li>
+    <li><span>12 neuroni</span><span class="text-small text-muted">Strato nascosto · tanh</span></li>
+    <li class="zunchy-arrow" aria-hidden="true">→</li>
+    <li><span>5 uscite</span><span class="text-small text-muted">Un punteggio per azione</span></li>
+  </ol>
+  <div class="viz-controls">
+    <label class="form-label" for="zunchy-neuron">
+      Pesi del neurone o dell’uscita
+      <select class="form-select" id="zunchy-neuron">
+        <optgroup label="Strato nascosto">
+          <option value="h0">Neurone 1</option>
+          <option value="h1">Neurone 2</option>
+          <option value="h2">Neurone 3</option>
+          <option value="h3">Neurone 4</option>
+          <option value="h4">Neurone 5</option>
+          <option value="h5">Neurone 6</option>
+          <option value="h6">Neurone 7</option>
+          <option value="h7">Neurone 8</option>
+          <option value="h8">Neurone 9</option>
+          <option value="h9">Neurone 10</option>
+          <option value="h10">Neurone 11</option>
+          <option value="h11">Neurone 12</option>
+        </optgroup>
+        <optgroup label="Uscite">
+          <option value="o0">Attesa</option>
+          <option value="o1">Attacco leggero</option>
+          <option value="o2">Speciale rapido</option>
+          <option value="o3">Speciale caricato</option>
+          <option value="o4">Superstar</option>
+        </optgroup>
+      </select>
+    </label>
+  </div>
+  <div class="zunchy-columns">
+    <section aria-labelledby="zunchy-in-title">
+      <h3 id="zunchy-in-title">Pesi in ingresso</h3>
+      <ul id="zunchy-in" class="zunchy-weights"></ul>
+    </section>
+    <section id="zunchy-out-section" aria-labelledby="zunchy-out-title">
+      <h3 id="zunchy-out-title">Pesi verso le azioni</h3>
+      <ul id="zunchy-out" class="zunchy-weights"></ul>
+    </section>
+  </div>
+  <p id="zunchy-selection" class="sr-only" aria-live="polite"></p>
+</div>
+<style>
+  #zunchy-network { display:grid; gap:var(--font-size-base); color:var(--foreground); }
+  #zunchy-network .zunchy-layers { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.65rem; list-style:none; padding:0; margin:0; }
+  #zunchy-network .zunchy-layers li:not(.zunchy-arrow) { display:grid; gap:.1rem; }
+  #zunchy-network .zunchy-arrow { color:var(--muted-foreground); }
+  #zunchy-network .zunchy-columns { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.83fr); gap:var(--font-size-base); align-items:start; }
+  #zunchy-network .zunchy-columns:has(> [hidden]) { grid-template-columns:minmax(0,1fr); }
+  #zunchy-network .zunchy-columns section { min-width:0; }
+  #zunchy-network .zunchy-weights { list-style:none; display:grid; gap:.25rem; padding:0; margin:.45rem 0 0; }
+  #zunchy-network .zunchy-weight { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(2.5rem,1fr) 7ch; gap:.45rem; align-items:center; }
+  #zunchy-network .zunchy-label { overflow-wrap:anywhere; }
+  #zunchy-network .zunchy-number { text-align:right; }
+  #zunchy-network .zunchy-track { position:relative; height:.55rem; background:var(--muted); }
+  #zunchy-network .zunchy-track::before { content:""; position:absolute; inset:0 auto 0 50%; background:var(--muted-foreground); width:1px; opacity:.45; }
+  #zunchy-network .zunchy-fill { position:absolute; inset-block:0; }
+  #zunchy-network .zunchy-fill[data-sign="positive"] { left:50%; background:var(--viz-series-1); }
+  #zunchy-network .zunchy-fill[data-sign="negative"] { right:50%; background:var(--viz-series-2); }
+  @media (max-width:585px) {
+    #zunchy-network .zunchy-columns { grid-template-columns:minmax(0,1fr); }
+  }
+  @media (max-width:380px) {
+    #zunchy-network .zunchy-layers { justify-content:flex-start; }
+    #zunchy-network .zunchy-layers .text-small { display:none; }
+    #zunchy-network .zunchy-weight { grid-template-columns:minmax(0,1.7fr) minmax(2.1rem,1fr) 7ch; }
+  }
+</style>
+<script type="application/json" id="zunchy-weight-data">
+{"featureLabels":["Distanza orizzontale","Dislivello","Velocità di avvicinamento","Zunchy rivolto verso il rivale","Stessa piattaforma","Zunchy a terra","Rivale a terra","Rivale in attacco","Rivale in guardia","Rivale invulnerabile","Rivale in stordimento","Rivale barcollante","Distanza dal bordo","Rivale più verso il bordo","Danni di Zunchy","Danni del rivale","Superstar disponibile","Rimpicciolimento attivo"],"actionLabels":["Attesa","Attacco leggero","Speciale rapido","Speciale caricato","Superstar"],"hidden":[[-0.07869649673612304,-0.07597679039097413,-0.05147871231122689,-0.1704107406948987,-0.18246429532991354,-0.21988816207566658,-0.036451775488924115,-0.11934383986131357,0.06372427981569162,-0.1822274727892242,0.08026307545857346,-0.17924685557486508,0.21755015200692696,-0.1489138721730862,-0.13115472422380892,-0.09843275266825703,0.0006819264027592793,0.12140470748922448,0.05525354008773001],[-0.2703226639163577,0.013969175825660202,0.09034356541174053,0.17150291797649342,-0.16610565144897965,0.06444976456565202,0.17299533630460265,-0.1547636517279746,0.20341582042052858,0.0032738645248633156,-0.050134479026516264,-0.10590447449795826,0.04395836189538644,-0.0931724658385617,-0.12180856352721763,-0.05694112434088433,0.1226285755069069,-0.13724123590109963,0.02257486040055255],[-0.15347453969407626,-0.06161572796776963,0.10001023634932239,-0.0906533603569174,-0.1589171545678085,0.025927956625476884,-0.2120367156917523,-0.17819518000148132,-0.1371592996705076,0.13195352838277438,-0.22496436615439938,-0.006517750436158781,0.14321142700761794,-0.014776606543115368,-0.01607334452163663,-0.0010760749784979242,0.19400010469392948,-0.05889490029034615,0.044267316533715025],[0.22797655198094946,0.13063667733598983,-0.04431364556992937,0.16614421315086525,0.0790073484242264,0.19138711621435434,0.007736162476860307,-0.05658457319079065,-0.13759109071025735,0.006260521656910219,0.0036150958366084804,-0.14939240400857515,0.20991529304840836,0.007906121035505902,-0.026872738048998406,-0.16480809149818093,0.13270601375604943,0.18148826492245482,-0.015282659811428805],[-0.1485997846513246,-0.06734258494409268,-0.028674690432279607,0.0730292553590949,-0.11943612643544198,0.17112858168128353,0.040215207732609975,-0.10914433606801736,0.07905490202649339,-0.15955815374162466,0.17267038018246147,0.18354824461539032,-0.18534734015018173,0.030209291308932372,-0.03362194336926015,-0.035734189114415664,-0.027983962407854696,0.3341359548083741,0.028115954685051826],[-0.21543493346240983,-0.003804743863363541,0.12084910896936196,-0.1429996706107256,0.08809285150851187,-0.15021159299387576,-0.10174985036994699,0.2774140343819461,0.1141655122173884,0.14700972232276874,-0.025734265617733464,0.03888110116135901,-0.14995904490035902,0.015124488667939485,0.08949087082938718,0.057779453101873275,-0.0859797514206382,0.16920656663312753,-0.036391645834563266],[-0.20333561412928597,0.05378654850841113,0.11683864744380905,0.1406308352225343,0.028985016959228282,0.09041823006802092,0.08509712121139522,0.13954981501106123,-0.035697893283765714,0.018546599914132218,-0.07527359278505293,-0.11343019052385736,-0.05672575220705441,0.0882252216991838,0.21217304743326199,-0.15020295474136555,-0.24023739436948052,-0.10336770166070527,0.024287419279114687],[0.011297306364166586,-0.10633863023053619,-0.06475055145306821,0.07347324038876124,-0.16337358468443022,0.06183100426256604,0.14625322291649648,-0.04585083217688868,0.005069960175549487,0.10390763223933343,-0.09686961939334322,0.0746882953542886,-0.1583982671488578,0.05972918178277749,-0.1344936704313244,-0.10988704049728193,-0.05815028204445897,-0.11050120532098404,0.024303326271260143],[-0.11941282234181241,-0.006543353037320602,-0.08992987776055361,0.1131937489773662,0.08118664609355078,-0.09558804636037942,0.052883735094245356,0.020550271805940996,0.22513662223016478,0.09883242783621199,-0.23034213658927827,0.14547860265531215,0.09765438288956453,-0.06983315784389443,0.1613419557892263,0.12803039417941817,-0.15463373910255607,-0.11206272877720032,-0.03527193719019298],[-0.09031628116136936,-0.06293984227580399,0.013564531805214226,0.11756036546707613,0.09469057692683398,-0.10090476888619856,0.02137822652177374,-0.08828727476714295,0.025419279369299153,0.13621377614923671,0.03181292016538681,0.17651625630976825,0.05644737851700481,-0.29365991031564986,0.011403099960378582,-0.0702589004731636,-0.1616062773157308,0.2411851807316655,0.02723902607445899],[-0.003467843110051429,-0.027593290468189147,0.1633572391399834,-0.2534193203382924,-0.16095967001646083,-0.11245601548614455,-0.055624177234961,0.1558237722519938,0.17212795379672546,-0.11548129433623616,-0.06727655770036184,-0.1921627690450723,0.15876949754344089,0.06034259407837469,-0.0347412703158753,-0.12655334563315213,-0.19430301513458992,-0.32745661830295203,0.02475274690954247],[-0.260128567602506,0.004406967633714132,0.03890938181045128,0.008315335685455422,-0.0171058264902727,-0.1166844669873464,0.019184875313459228,-0.014446881876709852,-0.02282640794238885,-0.25642099452734407,0.1702710742948449,0.07061206553473552,0.029774186607057267,0.0799705456437265,0.2382994312976941,-0.021166726820575306,0.038447098344563356,-0.12237502227380348,0.0052439296155264254]],"output":[[0.028523063482849238,0.021223050327787003,0.024813657878916512,0.11971173664829304,-0.07042997675533234,0.1227097223474792,-0.07923871005144299,-0.0005170722522004036,0.08983914451507745,-0.11314988965209596,-0.0027781771245157494,-0.08916468266432138,-0.032642065115720376],[0.09866493652321526,0.006309991338371438,-0.04536435650207514,0.07241145695670743,0.014142022292040476,0.054614346257337985,0.09604979329198227,-0.08665349878884315,-0.09159935490781095,0.1069081193942806,-0.06695036047181413,-0.005954667303164593,-0.03148813937931907],[0.07659003698733581,0.08205327619831683,0.04998590626453853,-0.2297028852869388,0.12560959603406305,-0.11648921813442242,0.3100173091228684,-0.08441964855924633,0.03738286261274382,-0.09551598862577906,-0.1714647026444511,0.057125685008067036,0.03919607173171126],[0.07803556264057834,-0.04594071893895395,-0.06308236252495387,-0.21294405339821074,-0.1827625278521794,-0.18110559177998214,-0.00605407736576657,-0.08053544669932886,-0.15736620676174268,-0.11651757830579985,-0.0037721167994992986,-0.24740368378036434,0.03793099961262847],[-0.02008768326377151,0.0024972627746982384,0.016331633790445464,-0.21912552425940757,-0.2431201388293427,0.06652269143832856,0.01295699596168852,-0.18610778615027923,0.18004583110384115,0.011135860031906503,-0.16988759134979928,-0.23447331598341212,-0.040709562616857424]]}
+</script>
+<script>
+(() => {
+  const root = document.getElementById('zunchy-network');
+  const data = JSON.parse(document.getElementById('zunchy-weight-data').textContent);
+  const select = root.querySelector('#zunchy-neuron');
+  const inTitle = root.querySelector('#zunchy-in-title');
+  const inList = root.querySelector('#zunchy-in');
+  const outList = root.querySelector('#zunchy-out');
+  const outSection = root.querySelector('#zunchy-out-section');
+  const status = root.querySelector('#zunchy-selection');
+  const maxWeight = Math.max(...[...data.hidden, ...data.output].flat().map(value => Math.abs(value)));
+  const format = new Intl.NumberFormat('it-IT', { signDisplay: 'exceptZero', minimumFractionDigits: 3, maximumFractionDigits: 3 });
+  const unitNames = data.hidden.map((_, i) => 'Neurone ' + (i + 1));
+
+  function weightRow(name, weight) {
+    const row = document.createElement('li');
+    const label = document.createElement('span');
+    const axis = document.createElement('span');
+    const fill = document.createElement('span');
+    const number = document.createElement('span');
+    row.className = 'zunchy-weight';
+    label.className = 'zunchy-label';
+    label.textContent = name;
+    axis.className = 'zunchy-track';
+    axis.setAttribute('aria-hidden', 'true');
+    fill.className = 'zunchy-fill';
+    fill.dataset.sign = weight < 0 ? 'negative' : 'positive';
+    fill.style.width = (50 * Math.abs(weight) / maxWeight) + '%';
+    axis.append(fill);
+    number.className = 'zunchy-number tabular-nums';
+    number.textContent = format.format(weight);
+    number.setAttribute('data-tooltip', String(weight));
+    row.append(label, axis, number);
+    return row;
+  }
+
+  function render() {
+    const hidden = select.value.startsWith('h');
+    const index = Number(select.value.slice(1));
+    const weights = hidden ? data.hidden[index] : data.output[index];
+    const labels = hidden ? data.featureLabels : unitNames;
+    inTitle.textContent = hidden ? 'Pesi in ingresso' : 'Pesi dai neuroni nascosti';
+    inList.replaceChildren(...labels.map((name, i) => weightRow(name, weights[i])),
+      weightRow('Bias', weights.at(-1)));
+    outSection.hidden = !hidden;
+    outList.replaceChildren(...(hidden ? data.actionLabels.map((name, i) => weightRow(name, data.output[i][index])) : []));
+    status.textContent = hidden ? unitNames[index] : data.actionLabels[index];
+  }
+
+  function restore(state) {
+    const choice = state?.privateContent?.selected;
+    if (Array.from(select.options).some(option => option.value === choice)) select.value = choice;
+    render();
+  }
+
+  select.addEventListener('change', () => {
+    render();
+    window.openai?.setWidgetState?.({
+      modelContent: { selected: status.textContent },
+      privateContent: { selected: select.value },
+    })?.catch(() => {});
+  });
+  window.addEventListener('openai:set_globals', event => restore(event.detail?.globals?.widgetState));
+  restore(window.openai?.widgetState);
+})();
+</script>

@@ -25,6 +25,7 @@ export function separateBodies(actors, match, movement) {
     const a = bodies[i];
     for (let j = i + 1; j < bodies.length; j++) {
       const b = bodies[j];
+      if (a.player.ledge || b.player.ledge) continue;
       if (a.player.owner && b.player.owner) continue;
       if ((match.adventure?.campaign || match.mobSmash) && a.player.team === b.player.team) continue;
       if (a.y >= b.top || b.y >= a.top) continue;

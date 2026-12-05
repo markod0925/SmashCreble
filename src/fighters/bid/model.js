@@ -105,7 +105,7 @@ export function draw(renderer, fighter, position, time, options) {
     const armSwing = guarding ? -1.24 : -.28 - side * stride * .63 - rise * .35 - reach * 1.6 - summon * 2.18
       - recovery * 1.45 - (pose ? 1.1 : 0) + (kickA + kickB) * .24;
     const hand = joint(body, [side * .536, 1.793, .01], [armSwing, side * reach * .38, side * (.36 + .56 * summon + (pose ? .64 : 0) - .28 * reach)]);
-    renderer.parts(arm, hand, flash);
+    renderer.parts(arm, options.reachLedge?.(hand, side, .878) ?? hand, flash);
   }
 
   if (summon) {

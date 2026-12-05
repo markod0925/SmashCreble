@@ -4,7 +4,7 @@ export const fighter = {
   id: 'packman', name: 'Packman', role: 'Armored chomper', color: '#f2bb56',
   description: 'A hovering amber crusher with a faceted shell and a broad jaw full of blue fangs.',
   special: 'Gas Cloud', specialDescription: 'Tap B or L for a gas cloud. Hold it to fire blue lasers from both eyes.',
-  speed: 7.5, jump: 13, weight: 1.07, power: 1.07, size: 1.06,
+  speed: 7.5, jump: 15.28, weight: 1.07, power: 1.07, size: 1.06,
   bodyHalfWidth: .9,
   moves: { light: 'packmanBite', tap: 'packmanGas', hold: 'packmanLaser', super: 'packmanTrace' },
 };

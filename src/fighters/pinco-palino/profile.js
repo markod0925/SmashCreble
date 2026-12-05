@@ -4,7 +4,7 @@ export const fighter = {
   id: 'pinco-palino', name: 'Pinco Palino', role: 'Flying kicker', color: '#a9dc68',
   description: 'A bald green fighter with pointed ears and a flying kick that paints the air.',
   special: 'Flying Tongue', specialDescription: 'Tap B or L to lash out with his tongue. Hold it to dazzle rivals with a flash from his bald head.',
-  speed: 7.89, jump: 13.32, weight: 1.01, power: 1.06, size: 1.02,
+  speed: 7.89, jump: 16.08, weight: 1.01, power: 1.06, size: 1.02,
   moves: { light: 'pincoHeadbutt', tap: 'pincoTongue', hold: 'pincoFlash', super: 'pincoFlying67' },
 };
 

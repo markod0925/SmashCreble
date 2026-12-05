@@ -138,17 +138,24 @@ export class BattleHud {
   }
 
   updateTags(match, points) {
+    const { clientWidth, clientHeight } = $('battle');
     points.forEach((point, i) => {
       const player = match.fighters[i];
       const tag = this.players[i]?.tag ?? this.enemies.get(player);
       if (!tag) return;
-      const [x, y] = point ?? [-1, -1];
-      const offscreenParty = Boolean(match.adventure && point && !player.cpu && (x < 2 || x > 98));
-      tag.hidden = !player.stocks || player.respawn > 0 || (!offscreenParty && (x < 1 || x > 99 || y < 2 || y > 91));
-      tag.classList.toggle('offscreen-left', offscreenParty && x < 2);
-      tag.classList.toggle('offscreen-right', offscreenParty && x > 98);
-      tag.style.left = `${offscreenParty ? clamp(x, 4, 96) : x}%`;
-      tag.style.top = `${offscreenParty ? clamp(y, 15, 82) : y}%`;
+      const [x, y] = point?.label ?? [-1, -1];
+      const [bodyX, bodyY] = point?.body ?? [50, 50];
+      const offscreen = bodyX < 0 || bodyX > 100 || bodyY < 0 || bodyY > 100;
+      tag.hidden = !player.stocks || player.respawn > 0 || (!offscreen && (x < 1 || x > 99 || y < 2 || y > 91));
+      tag.classList.toggle('offscreen', offscreen);
+      const markerX = clamp(bodyX, 9, 91);
+      const markerY = clamp(bodyY, 12, 82);
+      tag.style.left = `${offscreen ? markerX : x}%`;
+      tag.style.top = `${offscreen ? markerY : y}%`;
+      if (offscreen) {
+        const angle = Math.atan2((bodyY - markerY) * clientHeight, (bodyX - markerX) * clientWidth);
+        tag.style.setProperty('--arrow-angle', `${angle}rad`);
+      }
     });
   }
 }

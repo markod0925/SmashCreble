@@ -6,7 +6,7 @@ export const fighter = {
   id: 'zunchy', name: 'Zunchy', role: 'Spiral chomper', color: '#b99af4',
   description: 'A turquoise and violet creature with pink leg bands, a green spiral, and a very big mouth.',
   special: 'Crack Stomp', specialDescription: 'Tap B or L for a ground-cracking stomp. Hold it to throw two bombs.',
-  speed: 7.76, jump: 13.25, weight: 1.07, power: 1.04, size: 1.06,
+  speed: 7.76, jump: 15.87, weight: 1.07, power: 1.04, size: 1.06,
   moves: { light: 'zunchyHypnosis', tap: 'zunchyStomp', hold: 'zunchyBombs', super: 'zunchyShrink' },
 };
 

@@ -2,7 +2,7 @@ export const fighter = {
   id: 'killy-willy', name: 'KillyWilly', role: 'Clawed ambusher', color: '#ef7886',
   description: 'A charcoal creature with a triangular head, coral claw tips, and a stretchy jaw.',
   special: 'Claw Slash', specialDescription: 'Tap B or L for a two-handed claw slash. Hold it to send three air blades forward.',
-  speed: 8.03, jump: 13.34, weight: 1.04, power: 1.06, size: 1.05,
+  speed: 8.03, jump: 15.96, weight: 1.04, power: 1.06, size: 1.05,
   moves: { light: 'killyScratch', tap: 'killyClaws', hold: 'killyAirBlades', super: 'killyGulp' },
 };
 

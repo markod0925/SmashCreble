@@ -20,7 +20,7 @@ export function spawn(slot, initial, fighter, arena, entry = arena.definition.sp
   const x = platformCenter(platform) + entry.x * Math.cos(platform.angle);
   return {
     x, y: platformHeight(platform, x) + (initial ? 0 : arena.definition.respawnHeight), vx: 0, vy: 0, facing: entry.facing ?? (x < 0 ? 1 : -1),
-    grounded: initial ? platform : null, jumps: fighter.airJumps ?? 2, recovered: false,
+    grounded: initial ? platform : null, jumps: fighter.airJumps ?? 2, recovered: false, ledge: null, usedLedge: false,
     damage: 0, hitstun: 0, invulnerable: initial ? 0 : 1.5, respawn: 0,
     attack: null, shield: 1, guarding: false, dodge: 0, drop: 0, charge: 0, charging: false,
     aiDelay: 0, aiJump: 0, landing: 0, stagger: 0, zombieUntil: null, boundUntil: null, boundStyle: null,

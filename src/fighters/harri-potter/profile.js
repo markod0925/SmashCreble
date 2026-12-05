@@ -2,7 +2,7 @@ export const fighter = {
   id: 'harri-potter', name: 'HarriPotter', role: 'Wand caster', color: '#b397ee',
   description: 'A wizard with round glasses, an oversized black jacket, and blue shoes.',
   special: 'Magic Bolt', specialDescription: 'Tap B or L to cast a bolt. Hold it to hurl three translucent magic bombs.',
-  speed: 7.83, jump: 13.26, weight: .97, power: 1.04, size: .99,
+  speed: 7.83, jump: 15.92, weight: .97, power: 1.04, size: .99,
   moves: { light: 'harriCombo', tap: 'harriBolt', hold: 'harriBombs', super: 'harriLightning' },
 };
 

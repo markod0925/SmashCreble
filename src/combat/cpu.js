@@ -9,6 +9,7 @@ import { clamp, direction } from '../math.js';
 
 export function cpuInput(player, match, dt, chooseAttack) {
   if (boundTime(player, match) || dazedTime(player, match) || frozenTime(player, match) || sleepTime(player, match)) return idleInput;
+  if (player.ledge) return { x: 0, y: 0, jumpPressed: true };
   let target;
   for (const other of combatants(match)) {
     if (!areRivals(player, other) || !other.stocks || other.respawn) continue;
@@ -73,6 +74,8 @@ export function cpuInput(player, match, dt, chooseAttack) {
     const draga = player.fighter.id === 'draga-mamma';
     const maradona = player.fighter.id === 'maradona';
     const hoHoHo = player.fighter.id === 'ho-ho-ho';
+    const beardWizard = player.fighter.id === 'aaaa';
+    const ramen = player.fighter.id === 'ramen';
     const deployed = assaultRemaining(player, match) > 1e-9;
     const summonLimit = signatureAttacks[player.fighter.moves.hold]?.summonsClones;
     const roomToSummon = summonLimit && canSummonClones(player, match, summonLimit);
@@ -88,11 +91,14 @@ export function cpuInput(player, match, dt, chooseAttack) {
       (player.fighter.id === 'pinco-palino' && Math.abs(dx) < 7 && Math.abs(dy) < 4.7) ||
       (murena && Math.abs(dx) < superMove.range * .92 && dy > -2.3 && dy < 4) ||
       (superMove.shrinksRivals && Math.abs(dx) < 7.2 && Math.abs(dy) < 3.6) ||
-      ((superMove.captureAll || superMove.captureStyle === 'cape') && Math.abs(dx) < superMove.range * resizeScale(player, match) * .88 && Math.abs(dy) < superMove.vertical * .85) ||
+      ((superMove.captureAll || superMove.captureStyle === 'cape' || superMove.captureStyle === 'dive') &&
+        Math.abs(dx) < superMove.range * resizeScale(player, match) * .88 && Math.abs(dy) < superMove.vertical * .85) ||
       superMove.mirrorsRival ||
       (draga && Math.abs(dx) < superMove.range * resizeScale(player, match) && Math.abs(dy) < superMove.vertical) ||
       (maradona && Math.hypot(dx, dy) < superMove.range * resizeScale(player, match) * .83) ||
       (hoHoHo && dy > -1.1 && Math.hypot(dx, dy) < superMove.range * resizeScale(player, match) * .88) ||
+      (beardWizard && Math.hypot(dx, dy) < signatureAttacks.aaaaStaff.range * .74) ||
+      (ramen && Math.abs(dx) < superMove.range * resizeScale(player, match) * .86 && Math.abs(dy) < superMove.vertical * .86) ||
       (player.fighter.id === 'che-addominali' && Math.abs(dx) < signatureAttacks.absAcidRain.range && Math.abs(dy) < 3.5);
     if ((active || (superInRange && !player.attack && !player.hitstun)) && canUseSuper(player, match)) return { x, y: 0, superPressed: true };
     if (olivar && !deployed && !close && Math.abs(dx) < 5.9 && Math.abs(dy) < 2.3 &&
@@ -135,6 +141,23 @@ export function cpuInput(player, match, dt, chooseAttack) {
         player.aiDelay <= 0 && !player.attack && !player.hitstun && !player.stagger) {
       player.aiDelay = .98;
       return { x, y: 0, specialPressed: true, special: Math.abs(dx) > signatureAttacks.hoHoHoGift.range * .67 };
+    }
+    const spellScale = beardWizard ? scaleOf(player) * resizeScale(player, match) : 1;
+    if (beardWizard && !close && Math.abs(dx) < signatureAttacks.aaaaStaff.range * spellScale * .88 && Math.abs(dy) < .9 &&
+        player.aiDelay <= 0 && !player.attack && !player.hitstun && !player.stagger) {
+      player.aiDelay = .97;
+      return { x, y: 0, specialPressed: true,
+        special: Math.abs(dx) >= signatureAttacks.aaaaBeard.range * spellScale * .87 || boundTime(target, match) > 0 };
+    }
+    if (ramen && !close && Math.abs(dx) < signatureAttacks.ramenAmen.range * resizeScale(player, match) * .88 && Math.abs(dy) < .88 &&
+        player.aiDelay <= 0 && !player.attack && !player.hitstun && !player.stagger) {
+      player.aiDelay = .99;
+      return { x, y: 0, specialPressed: true, special: Math.abs(dx) > signatureAttacks.ramenEggRay.range * resizeScale(player, match) * .81 };
+    }
+    if (player.fighter.id === 'papa' && !close && Math.abs(dx) < signatureAttacks.papaThrust.range * resizeScale(player, match) * .87 &&
+        Math.abs(dy) < .91 && player.aiDelay <= 0 && !player.attack && !player.hitstun && !player.stagger) {
+      player.aiDelay = .94;
+      return { x, y: 0, specialPressed: true };
     }
     const rangedCharge = maradona || ['vi', 'gioppino', 'huuuuu', 'shark-67', 'packman', 'vidarr', 'funny-kings', 'nuvol', 'luffy', 'maestra', 'nurofen-caps', 'pinco-palino', 'budino', 'super-libro-girl', 'zunchy', 'killy-willy', 'mimora', 'markok'].includes(player.fighter.id);
     if (rangedCharge && !close && Math.abs(dx) < signatureAttacks[player.fighter.moves.hold].range * scaleOf(player) && Math.abs(dy) < 0.9 &&

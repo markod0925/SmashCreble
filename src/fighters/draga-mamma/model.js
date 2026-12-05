@@ -105,7 +105,7 @@ export function draw(renderer, fighter, position, time, options) {
     const shoulder = joint(body, [side * .355, 1.646, .008], [pitch, side * .14, spread]);
     renderer.parts(sleeve, shoulder, flash);
     const wrist = joint(shoulder, [0, -.349, 0], [-.48 + .28 * (wipe + offer + cast) - .43 * brew, 0, -side * .08]);
-    renderer.parts(arm, wrist, flash);
+    renderer.parts(arm, options.reachLedge?.(wrist, side, .289) ?? wrist, flash);
     if (wandHand) {
       const grip = joint(wrist, [0, -.28, .09], [.1 + .45 * cast, 0, Math.PI + side * (.35 - .27 * cast)]);
       renderer.parts(wand, grip, flash);

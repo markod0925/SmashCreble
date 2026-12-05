@@ -111,6 +111,7 @@ export function disableCampaignPlatform(match, id) {
   platform.inactive = true;
   for (const player of [...match.fighters, ...match.clones]) {
     if (player.grounded === platform) player.grounded = null;
+    if (player.ledge?.platform === platform) player.ledge = null;
   }
 }
 

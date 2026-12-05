@@ -1,5 +1,6 @@
 import { crossedPlatform, leavePlatform, platformHeight, rules, stopAtWall } from './arena.js';
 import { handleAttackInput } from './attacks.js';
+import { advanceLedge, grabLedge } from './ledge.js';
 import { bodyCenter, idleInput } from './state.js';
 import { boundTime, capturingAttack, dazedTime, frozenTime, isZombie, sleepTime, slowTime } from './status.js';
 import { bommBurstAge, bommBurstRecovery } from '../fighters/bomm/profile.js';
@@ -24,6 +25,11 @@ export function move(player, input, dt, match) {
   const mobility = player.attack ? 0.54 : player.charging ? 0.36 : 1;
   player.guarding = Boolean(free && input.guard && player.grounded && player.shield > 0.09 && !player.attack && !player.charging);
   player.shield = clamp(player.shield + dt * (player.guarding ? -0.22 : 0.29), 0, 1);
+  if (player.ledge) {
+    const surface = advanceLedge(player, input, dt, match, free);
+    if (surface) landOnSurface(player, surface);
+    if (player.ledge || surface) return;
+  }
 
   if (free) {
     if (Math.abs(input.x) > 0.23 && !player.attack && !player.charging) player.facing = direction(input.x);
@@ -74,11 +80,12 @@ export function move(player, input, dt, match) {
   player.vy = Math.max(-25, player.vy - dt * rules.gravity);
   player.y += player.vy * dt;
   landOnPlatform(player, from, arena);
+  if (free) grabLedge(player, input, from, match);
   return from;
 }
 
 export function landOnPlatform(player, from, arena) {
-  if (player.grounded || player.drop) return;
+  if (player.grounded || player.ledge || player.drop) return;
   const surface = crossedPlatform(arena, from, player);
   if (surface) landOnSurface(player, surface);
 }
@@ -88,6 +95,8 @@ export function landOnSurface(player, surface) {
   player.y = platformHeight(surface, player.x);
   player.vy = 0;
   player.grounded = surface;
+  player.ledge = null;
+  player.usedLedge = false;
   player.jumps = player.fighter.airJumps ?? 2;
   player.recovered = false;
 }

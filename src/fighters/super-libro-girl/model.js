@@ -127,7 +127,7 @@ export function draw(renderer, fighter, position, time, options) {
     const pitch = (guarding ? -1.48 : -.42 - side * stride * .53 - .26 * rise) - .81 * aperture - .95 * recover -
       (swordHand ? windup * 1.47 + swing * .72 : .46 * swing);
     const hand = joint(body, [side * .653, 1.388, -.019], [pitch, side * (.18 + .18 * windup), side * (.42 + .29 * (pose ? 1 : 0) + .44 * aperture)]);
-    renderer.parts(arm, hand, flash);
+    renderer.parts(arm, options.reachLedge?.(hand, side, .617) ?? hand, flash);
     const grip = joint(hand, [0, -.641, .12], [-pitch - .2 - (swordHand ? .94 * swing : 0), .1 * side, swordHand ? -.29 + 1.11 * swing - .43 * windup : -.08]);
     if (swordHand) {
       const blade = mighty ? multiply(grip, transform(zero, [1 + .31 * swing, 1 + .27 * swing, 1], zero)) : grip;

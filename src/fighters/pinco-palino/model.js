@@ -130,7 +130,7 @@ export function draw(renderer, fighter, position, time, options) {
       (guarding ? -1.39 : -.24 - stride * side * .61 - rise * .41) - .94 * recover + .78 * bump - .53 * bow - .75 * flight - (lead ? .52 : .16) * tongue,
       side * .16, side * (.334 + (pose ? .55 : 0) + .5 * flare + .26 * flight),
     ]);
-    renderer.parts(arm, shoulder, flash);
+    renderer.parts(arm, options.reachLedge?.(shoulder, side, .795) ?? shoulder, flash);
   }
 
   const [x, y, z] = position;

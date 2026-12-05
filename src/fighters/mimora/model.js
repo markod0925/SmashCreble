@@ -125,7 +125,7 @@ export function draw(renderer, fighter, position, time, options) {
       (shieldHand ? 1.23 * block + .29 * slash : .71 * block + 1.74 * slash) - .56 * fold;
     const spread = side * (.49 + .29 * Number(pose) + .42 * fold + (shieldHand ? -.33 * block : .43 * slash));
     const hand = joint(body, [side * .478, 1.73, -.013], [pitch, side * .22, spread]);
-    renderer.parts(arm, hand, flash);
+    renderer.parts(arm, options.reachLedge?.(hand, side, .525) ?? hand, flash);
     const grip = joint(hand, [0, -.536, .089], [-pitch - .27, .19 * side, side * (.27 + .53 * slash - .48 * block)]);
     if (shieldHand) renderer.parts(shield, joint(grip, [0, -.111, .15], [.27, side * (.4 - .64 * block), .19 * side]), flash);
     else renderer.parts(sword, joint(grip, [0, -.02, .081], [.12, .14 * side, side * (-.46 - 1.56 * slash)]), flash);

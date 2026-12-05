@@ -6,7 +6,7 @@ export const fighter = {
   id: 'olivar', name: 'Olivar', role: 'Space explorer', color: '#ffac72',
   description: 'An orange-suited explorer with three colorful space sprouts orbiting his helmet.',
   special: 'Sprout Blade', specialDescription: 'Tap B or L to form a blade from three sprouts. Hold it to send them after a rival for five seconds.',
-  speed: 7.6, jump: 13.1, weight: 1.03, power: 1.04, size: 1.02,
+  speed: 7.6, jump: 15.33, weight: 1.03, power: 1.04, size: 1.02,
   moves: { light: 'olivarCombo', tap: 'olivarBlade', hold: 'olivarAssault', super: 'olivarLaser' },
 };
 
