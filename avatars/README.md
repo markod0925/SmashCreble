@@ -1,11 +1,11 @@
-# Smash Creble • I 44 avatar kawaii
+# Smash Creble • I 50 avatar kawaii
 
 Scegli un personaggio nella [tavola del cast](cast.png). Nella tabella sotto trovi i collegamenti ai singoli file.
 
 - **PNG** con sfondo trasparente da 1024 × 1024 pixel, pronti da inserire nelle scene.
 - **SVG** vettoriali con sfondo trasparente, per modificare forme e colori o ingrandire il disegno.
 
-![I 44 personaggi di Smash Creble](cast.png)
+![I 50 personaggi di Smash Creble](cast.png)
 
 ## Archivio
 
@@ -55,6 +55,12 @@ Scegli un personaggio nella [tavola del cast](cast.png). Nella tabella sotto tro
 | Aaaa! | [PNG](png/aaaa.png) | [SVG](svg/aaaa.svg) |
 | Ramen | [PNG](png/ramen.png) | [SVG](svg/ramen.svg) |
 | Papà | [PNG](png/papa.png) | [SVG](svg/papa.svg) |
+| Aaa!h | [PNG](png/aaah.png) | [SVG](svg/aaah.svg) |
+| Che! | [PNG](png/che.png) | [SVG](svg/che.svg) |
+| Drago Papà | [PNG](png/drago-papa.png) | [SVG](svg/drago-papa.svg) |
+| Ee! | [PNG](png/ee.png) | [SVG](svg/ee.svg) |
+| Niente! | [PNG](png/niente.png) | [SVG](svg/niente.svg) |
+| Uuuu!h e Aiah! | [PNG](png/uuuu-e-aiah.png) | [SVG](svg/uuuu-e-aiah.svg) |
 
 ## Come modificare i disegni
 
