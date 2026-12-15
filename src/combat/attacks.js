@@ -10,6 +10,7 @@ import { advanceTrace, startTrace } from './trace.js';
 import { signatureAttacks } from '../fighters/index.js';
 import { borrowedPower, powerStealTravelTime, stolenPowerTime } from '../fighters/bomm/profile.js';
 import { startAcidRain } from '../fighters/che-addominali/rain.js';
+import { advanceDeities } from '../fighters/ee/deities.js';
 import { castWandLightning } from '../fighters/harri-potter/lightning.js';
 import { advanceRubberDance } from '../fighters/luffy/dance.js';
 import { mirrorRival } from '../fighters/mimora/mirror.js';
@@ -137,6 +138,10 @@ export function advanceAttack(player, dt, match) {
     advanceThunder(player, attack, match);
     return;
   }
+  if (attack.summonsDeities) {
+    advanceDeities(player, attack, match);
+    return;
+  }
   if (attack.growthHit && !attack.growthHitDone && attack.age >= attack.growthHit.at) {
     attack.growthHitDone = true;
     damageRivals(player, attack.growthHit.damage, match);
@@ -149,6 +154,7 @@ export function advanceAttack(player, dt, match) {
   if (attack.age < attack.from) return;
   if (!attack.fired) {
     attack.fired = true;
+    attack.onFire?.(player, attack, match);
     if (attack.startsDance) {
       startDance(player, match);
       return;

@@ -12,7 +12,7 @@ import { advanceMobSmash } from './mob-smash.js';
 import { move } from './movement.js';
 import { advanceProjectiles } from './projectiles.js';
 import { combatants, idleInput, spawn } from './state.js';
-import { advancePoison, capturingAttack } from './status.js';
+import { advanceDamageStatuses, capturingAttack } from './status.js';
 import { advanceAcidRain } from '../fighters/che-addominali/rain.js';
 import { mirrorTime, restoreOriginalForm } from '../fighters/mimora/mirror.js';
 import { advanceCompanions } from '../fighters/olivar/companions.js';
@@ -67,7 +67,7 @@ export function tickMatch(match, controls, dt = rules.step, readCpu = cpuInput) 
     restoreOriginalForm(player);
     match.events.push({ type: 'blink', x: player.x, y: player.y + 1.1, color: player.fighter.color });
   }
-  for (const player of match.fighters) advancePoison(player, match);
+  for (const player of match.fighters) advanceDamageStatuses(player, match);
   advanceAcidRain(match);
   const { arena } = match;
   const previousCycle = arena.environment?.cycle;

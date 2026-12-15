@@ -43,9 +43,15 @@ import * as markok from '../fighters/markok/model.js';
 import * as aaaa from '../fighters/aaaa/model.js';
 import * as ramen from '../fighters/ramen/model.js';
 import * as papa from '../fighters/papa/model.js';
+import * as aaah from '../fighters/aaah/model.js';
+import * as che from '../fighters/che/model.js';
+import * as dragoPapa from '../fighters/drago-papa/model.js';
+import * as ee from '../fighters/ee/model.js';
+import * as niente from '../fighters/niente/model.js';
+import * as uuuuEAiah from '../fighters/uuuu-e-aiah/model.js';
 import { cross, normalize, sub } from './math.js';
 
-const models = { rivet, bramble, vesper, kiln, 'dragon-boy': dragonBoy, eid, incantus, beina, gangar, vi, bomm, gioppino, huuuuu, 'shark-67': shark67, 'inga-inga': ingaInga, bid, olivar, packman, ciclope, vidarr, 'funny-kings': funnyKings, nuvol, ii, dragonball, luffy, maestra, 'nurofen-caps': nurofenCaps, 'pinco-palino': pincoPalino, 'che-addominali': cheAddominali, budino, 'super-libro-girl': superLibroGirl, 'murena-man': murenaMan, 'harri-potter': harriPotter, cerbero, zunchy, 'draga-mamma': dragaMamma, maradona, 'ho-ho-ho': hoHoHo, 'killy-willy': killyWilly, mimora, markok, aaaa, ramen, papa };
+const models = { rivet, bramble, vesper, kiln, 'dragon-boy': dragonBoy, eid, incantus, beina, gangar, vi, bomm, gioppino, huuuuu, 'shark-67': shark67, 'inga-inga': ingaInga, bid, olivar, packman, ciclope, vidarr, 'funny-kings': funnyKings, nuvol, ii, dragonball, luffy, maestra, 'nurofen-caps': nurofenCaps, 'pinco-palino': pincoPalino, 'che-addominali': cheAddominali, budino, 'super-libro-girl': superLibroGirl, 'murena-man': murenaMan, 'harri-potter': harriPotter, cerbero, zunchy, 'draga-mamma': dragaMamma, maradona, 'ho-ho-ho': hoHoHo, 'killy-willy': killyWilly, mimora, markok, aaaa, ramen, papa, aaah, che, 'drago-papa': dragoPapa, ee, niente, 'uuuu-e-aiah': uuuuEAiah };
 const projectileModels = Object.assign({}, ...Object.values(models).map(({ projectiles }) => projectiles));
 
 export function drawCharacter(renderer, fighter, position, time, options = {}) {

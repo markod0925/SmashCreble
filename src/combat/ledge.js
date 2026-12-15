@@ -11,6 +11,7 @@ const available = (platform) => !platform.inactive && !platform.falling;
 export const ledgeGrips = {
   bomm: [.88, 1.31], cerbero: [1.32, 2.12], 'murena-man': [1.25, 2.09],
   nuvol: [.78, 1.24], packman: [.75, 1.43], papa: [1.52, 1.19], vi: [1.55, 1.45],
+  niente: [1.07, .87], 'uuuu-e-aiah': [1.22, 1.57],
 };
 
 const hangHeight = (player) => ledgeGrips[player.fighter.id]?.[1] ?? 2.15;
@@ -18,6 +19,16 @@ const hangHeight = (player) => ledgeGrips[player.fighter.id]?.[1] ?? 2.15;
 export function ledgePosition({ platform, inward }) {
   const x = inward > 0 ? platform.left : platform.right;
   return [x, platformHeight(platform, x)];
+}
+
+function hasFloorBelow(arena, platform, x, y, inward) {
+  // Sample just outside the lip so a continuous or lower deck prevents a recovery grab.
+  const outside = x - inward * .01;
+  return arena.platforms.some((floor) => {
+    if (floor === platform || !available(floor) || outside < floor.left || outside > floor.right) return false;
+    const height = platformHeight(floor, outside);
+    return height <= y && height >= arena.definition.bounds.bottom;
+  });
 }
 
 function placeAtLedge(player, match, progress) {
@@ -35,22 +46,23 @@ function placeAtLedge(player, match, progress) {
   player.facing = inward;
 }
 
-export function grabLedge(player, input, from, match) {
+export function grabLedge(player, input, match) {
   if (player.grounded || player.ledge || player.usedLedge || player.drop || player.vy >= 0 ||
       player.attack || player.charging || player.stagger || input.y < -.55 || Math.abs(input.x) < .23) return;
   const inward = Math.sign(input.x);
   const size = bodySize(player, match);
   const height = hangHeight(player);
+  const reachScale = Math.max(1, size);
+  const { arena } = match;
   let nearest = Infinity;
   let candidate;
-  for (const platform of match.arena.platforms) {
-    if (!available(platform)) continue;
+  for (const platform of arena.platforms) {
+    if (!platform.main || !available(platform)) continue;
     const [x, y] = ledgePosition({ platform, inward });
-    const previousX = inward > 0 ? platform.previousLeft : platform.previousRight;
     const gap = (x - player.x) * inward;
     const below = y - player.y;
-    if ((previousX - from.x) * inward < 0 || gap < -.18 * size || gap > 1.05 * size ||
-        below < height * .6 * size || below > (height + .65) * size) continue;
+    if (gap < -.65 * size || gap > 2.1 * reachScale || below < height * .45 * size ||
+        below > height * size + 1.65 * reachScale || hasFloorBelow(arena, platform, x, y, inward)) continue;
     const distance = Math.hypot(gap, below - height * size);
     if (distance >= nearest || combatants(match).some(({ ledge }) => ledge?.platform === platform && ledge.inward === inward)) continue;
     nearest = distance;

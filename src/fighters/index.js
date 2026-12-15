@@ -42,8 +42,14 @@ import * as markok from './markok/profile.js';
 import * as aaaa from './aaaa/profile.js';
 import * as ramen from './ramen/profile.js';
 import * as papa from './papa/profile.js';
+import * as aaah from './aaah/profile.js';
+import * as che from './che/profile.js';
+import * as dragoPapa from './drago-papa/profile.js';
+import * as ee from './ee/profile.js';
+import * as niente from './niente/profile.js';
+import * as uuuuEAiah from './uuuu-e-aiah/profile.js';
 
-const roster = [rivet, bramble, vesper, kiln, dragonBoy, eid, incantus, beina, gangar, vi, bomm, gioppino, huuuuu, shark67, ingaInga, bid, olivar, packman, ciclope, vidarr, funnyKings, nuvol, ii, dragonball, luffy, maestra, nurofenCaps, pincoPalino, cheAddominali, budino, superLibroGirl, murenaMan, harriPotter, cerbero, zunchy, dragaMamma, maradona, hoHoHo, killyWilly, mimora, markok, aaaa, ramen, papa];
+const roster = [rivet, bramble, vesper, kiln, dragonBoy, eid, incantus, beina, gangar, vi, bomm, gioppino, huuuuu, shark67, ingaInga, bid, olivar, packman, ciclope, vidarr, funnyKings, nuvol, ii, dragonball, luffy, maestra, nurofenCaps, pincoPalino, cheAddominali, budino, superLibroGirl, murenaMan, harriPotter, cerbero, zunchy, dragaMamma, maradona, hoHoHo, killyWilly, mimora, markok, aaaa, ramen, papa, aaah, che, dragoPapa, ee, niente, uuuuEAiah];
 
 export const fighters = roster.map(({ fighter }) => fighter);
 export const signatureAttacks = Object.assign({}, ...roster.map(({ attacks }) => attacks));

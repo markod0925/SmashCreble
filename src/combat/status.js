@@ -70,14 +70,20 @@ export function dazeRivals(source, match, duration) {
   }
 }
 
-export function advancePoison(player, match) {
-  const { poison } = player;
-  if (!poison || !player.stocks || player.respawn) return;
-  while (poison.next >= poison.until - 1e-9 && poison.next >= match.time - 1e-9) {
-    if (!player.attack?.untouchable) player.damage += 2;
-    poison.next -= 1;
+export const burnInterval = .5;
+const damageOverTime = [['poison', 1], ['burn', burnInterval]];
+
+export function advanceDamageStatuses(player, match) {
+  if ((!player.poison && !player.burn) || !player.stocks || player.respawn) return;
+  for (const [field, interval] of damageOverTime) {
+    const status = player[field];
+    if (!status) continue;
+    while (status.next >= status.until - 1e-9 && status.next >= match.time - 1e-9) {
+      if (!player.attack?.untouchable) player.damage += 2;
+      status.next -= interval;
+    }
+    if (match.time <= status.until + 1e-9) player[field] = null;
   }
-  if (match.time <= poison.until + 1e-9) player.poison = null;
   checkDamageKnockout(player, match);
 }
 

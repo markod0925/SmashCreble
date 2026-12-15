@@ -76,11 +76,15 @@ export function cpuInput(player, match, dt, chooseAttack) {
     const hoHoHo = player.fighter.id === 'ho-ho-ho';
     const beardWizard = player.fighter.id === 'aaaa';
     const ramen = player.fighter.id === 'ramen';
+    const miner = player.fighter.id === 'aaah';
+    const chef = player.fighter.id === 'che';
+    const starWizard = player.fighter.id === 'drago-papa';
+    const electricBeast = player.fighter.id === 'uuuu-e-aiah';
     const deployed = assaultRemaining(player, match) > 1e-9;
     const summonLimit = signatureAttacks[player.fighter.moves.hold]?.summonsClones;
     const roomToSummon = summonLimit && canSummonClones(player, match, summonLimit);
     const superMove = signatureAttacks[player.fighter.moves.super];
-    const superInRange = shark || vidarr || nuvol || budino || superMove.rubberDance || superMove.dazzlesRivals || superMove.wandLightning || player.fighter.cloneLight ||
+    const superInRange = shark || vidarr || nuvol || budino || superMove.rubberDance || superMove.dazzlesRivals || superMove.wandLightning || superMove.summonsDeities || player.fighter.cloneLight ||
       (inga && Math.hypot(dx, dy) < signatureAttacks.ingaBladeStorm.range * .83) ||
       (summonLimit && !dragonball && Math.abs(dx) < 5.9) || (olivar && Math.hypot(dx, dy) < 5.5) || (packman && Math.abs(match.adventure ? dx : target.x) < 6.25) ||
       (ciclope && Math.abs(dx) < signatureAttacks.ciclopeLaser.range * .84 && Math.abs(dy) < 1.6) ||
@@ -99,6 +103,10 @@ export function cpuInput(player, match, dt, chooseAttack) {
       (hoHoHo && dy > -1.1 && Math.hypot(dx, dy) < superMove.range * resizeScale(player, match) * .88) ||
       (beardWizard && Math.hypot(dx, dy) < signatureAttacks.aaaaStaff.range * .74) ||
       (ramen && Math.abs(dx) < superMove.range * resizeScale(player, match) * .86 && Math.abs(dy) < superMove.vertical * .86) ||
+      (miner && Math.abs(dx) < superMove.range * resizeScale(player, match) * .84 && dy > -.65 && dy < 2.45) ||
+      (chef && Math.abs(dx) < superMove.range * resizeScale(player, match) * .83 && Math.abs(dy) < 1.8) ||
+      (starWizard && Math.abs(dx) < superMove.range * resizeScale(player, match) * .88 && dy > -2.35 && dy < 2.95) ||
+      (electricBeast && Math.hypot(dx, dy) < superMove.range * resizeScale(player, match) * .83) ||
       (player.fighter.id === 'che-addominali' && Math.abs(dx) < signatureAttacks.absAcidRain.range && Math.abs(dy) < 3.5);
     if ((active || (superInRange && !player.attack && !player.hitstun)) && canUseSuper(player, match)) return { x, y: 0, superPressed: true };
     if (olivar && !deployed && !close && Math.abs(dx) < 5.9 && Math.abs(dy) < 2.3 &&
@@ -158,6 +166,43 @@ export function cpuInput(player, match, dt, chooseAttack) {
         Math.abs(dy) < .91 && player.aiDelay <= 0 && !player.attack && !player.hitstun && !player.stagger) {
       player.aiDelay = .94;
       return { x, y: 0, specialPressed: true };
+    }
+    if (miner && !close && Math.abs(dx) < signatureAttacks.aaahDiamond.range * resizeScale(player, match) * .89 &&
+        Math.abs(dy) < .82 && player.aiDelay <= 0 && !player.attack && !player.hitstun && !player.stagger) {
+      player.aiDelay = .98;
+      return { x, y: 0, specialPressed: true,
+        special: Math.abs(dx) > (signatureAttacks.aaahJumpKick.range + .4) * resizeScale(player, match) };
+    }
+    if (chef && !close && Math.abs(dx) < signatureAttacks.cheSoupThrow.range * resizeScale(player, match) * .88 &&
+        Math.abs(dy) < .9 && player.aiDelay <= 0 && !player.attack && !player.hitstun && !player.stagger) {
+      const scale = resizeScale(player, match);
+      const dunk = Math.abs(dx) < signatureAttacks.cheSoupDunk.range * scale * .89;
+      const soup = Math.abs(dx) > signatureAttacks.cheForkToss.range * scale * .81;
+      player.aiDelay = .91;
+      return { x, y: 0, specialPressed: dunk || soup, special: soup, lightPressed: !dunk && !soup };
+    }
+    if (starWizard && !close && Math.abs(dx) < signatureAttacks.dragoPapaTwinSpell.range * resizeScale(player, match) * .94 &&
+        Math.abs(dy) < .9 && player.aiDelay <= 0 && !player.attack && !player.hitstun && !player.stagger) {
+      player.aiDelay = .99;
+      return { x, y: 0, specialPressed: true, special: Math.abs(dx) > signatureAttacks.dragoPapaSpell.range * resizeScale(player, match) * .81 };
+    }
+    if (player.fighter.id === 'ee' && !close && Math.abs(dx) < signatureAttacks.eeIgnite.range * resizeScale(player, match) * .88 &&
+        Math.abs(dy) < .9 && player.aiDelay <= 0 && !player.attack && !player.hitstun && !player.stagger) {
+      player.aiDelay = .94;
+      return { x, y: 0, specialPressed: true, special: Math.abs(dx) < signatureAttacks.eeGulp.range * resizeScale(player, match) * .9 };
+    }
+    if (player.fighter.id === 'niente' && !close && Math.abs(dx) < signatureAttacks.nienteCoil.range * resizeScale(player, match) * .9 &&
+        Math.abs(dy) < .9 && player.aiDelay <= 0 && !player.attack && !player.hitstun && !player.stagger) {
+      player.aiDelay = .96;
+      return { x, y: 0, specialPressed: true, special: Math.abs(dx) > signatureAttacks.nienteBite.range * resizeScale(player, match) * .87 };
+    }
+    if (electricBeast && !close && Math.abs(dx) < signatureAttacks.aiahLaser.range * resizeScale(player, match) * .9 &&
+        Math.abs(dy) < .94 && player.aiDelay <= 0 && !player.attack && !player.hitstun && !player.stagger) {
+      const gap = Math.abs(dx) / resizeScale(player, match);
+      const ram = gap < signatureAttacks.aiahBackRam.blinkRange * .9;
+      const laser = gap > signatureAttacks.aiahOrb.range * .86;
+      player.aiDelay = .99;
+      return { x, y: 0, lightPressed: !ram && !laser, specialPressed: ram || laser, special: laser };
     }
     const rangedCharge = maradona || ['vi', 'gioppino', 'huuuuu', 'shark-67', 'packman', 'vidarr', 'funny-kings', 'nuvol', 'luffy', 'maestra', 'nurofen-caps', 'pinco-palino', 'budino', 'super-libro-girl', 'zunchy', 'killy-willy', 'mimora', 'markok'].includes(player.fighter.id);
     if (rangedCharge && !close && Math.abs(dx) < signatureAttacks[player.fighter.moves.hold].range * scaleOf(player) && Math.abs(dy) < 0.9 &&

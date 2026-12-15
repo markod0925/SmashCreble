@@ -56,7 +56,11 @@ function advanceCaughtRival(player, attack, match, { target, x, y }, index) {
   releaseCapture(attack, target);
   const hit = attack.spitSpread ? { ...attack, lift: attack.lift + Math.min(index, 4) * attack.spitSpread } : attack;
   if (strike(player, target, hit, match)) {
-    const hug = attack.captureStyle === 'hug';
+    if (attack.captureStyle === 'soup') {
+      match.events.push({ type: 'waterSplash', x: target.x, y: target.y + .31, color: '#ffac50' });
+      return;
+    }
+    const hug = attack.captureStyle === 'hug' || attack.captureStyle === 'coil';
     const cape = attack.captureStyle === 'cape';
     const dive = attack.captureStyle === 'dive';
     const type = attack.sarcophagus ? 'coffinBurst' : hug ? 'hugSqueeze' : cape ? 'capeSnare' : dive ? 'waterSplash' : 'chomp';

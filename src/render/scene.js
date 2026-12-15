@@ -4,11 +4,14 @@ import { isDancing } from '../combat/dance.js';
 import { ledgePosition } from '../combat/ledge.js';
 import { bodyHalfWidth, bodySize, combatants } from '../combat/state.js';
 import { boundTime, captureProgress, capturingAttack, crushedTime, dazedTime, frozenTime, isZombie, shockedTime, sleepTime, slowTime } from '../combat/status.js';
+import { drawSoupPot } from '../fighters/che/model.js';
 import { borrowedPower } from '../fighters/bomm/profile.js';
 import { drawBeardWrap } from '../fighters/aaaa/model.js';
 import { drawAcidRain } from '../fighters/che-addominali/model.js';
+import { drawBurn, drawDivineRays } from '../fighters/ee/model.js';
 import { drawBoundWrap, drawSarcophagus } from '../fighters/huuuuu/model.js';
 import { drawCapeWrap } from '../fighters/markok/model.js';
+import { drawConstriction } from '../fighters/niente/model.js';
 import { diveMotion } from '../fighters/papa/profile.js';
 import { assaultRemaining } from '../fighters/olivar/companions.js';
 import { drawDanceSnake } from '../fighters/shark-67/model.js';
@@ -20,7 +23,7 @@ import { drawBattleArena, drawHero } from './arena.js';
 import { drawCampaign } from './campaign.js';
 import { drawCharacter, drawProjectiles, portraitCamera } from './characters.js';
 import { BattleEffects } from './effects.js';
-import { battleCamera, TAU, transform, zero } from './math.js';
+import { battleCamera, multiply, one, smoothStep, TAU, transform, zero } from './math.js';
 import { drawShockSkeleton } from './skeleton.js';
 import { WebGLRenderer } from './webgl.js';
 
@@ -87,6 +90,9 @@ export class Graphics {
       renderer.object('star', [star.x, y, .69], [1.33, 1.33, .74], '#ffce63', [0, Math.sin(time * 2.6) * .58, Math.sin(time * 3) * .12], .65);
       renderer.object('gem', [star.x, y, .57], [1.72, 1.68, .5], '#ffd878', [0, time, 0], .93, .22);
     }
+    for (const { attack } of match.fighters) {
+      if (attack?.deityLanes) drawDivineRays(renderer, attack, time);
+    }
     const tagPoints = [];
     const caseOwners = new Set(match.projectiles.filter(({ kind }) => kind === 'tetheredBriefcase').map(({ owner }) => owner));
     for (const fighter of combatants(match)) {
@@ -95,9 +101,11 @@ export class Graphics {
       const capture = capturingAttack(fighter, match);
       const progress = capture ? captureProgress(capture) : 0;
       const capeWrapped = capture?.captureStyle === 'cape';
+      const inSoup = capture?.captureStyle === 'soup';
+      const coiled = capture?.captureStyle === 'coil';
       const divingWithCaptor = capture?.captureStyle === 'dive' ? diveMotion(capture) : null;
       const ownDive = fighter.attack?.captureStyle === 'dive' ? diveMotion(fighter.attack) : null;
-      const staysVisible = capeWrapped || capture?.captureStyle === 'hug' || divingWithCaptor;
+      const staysVisible = capeWrapped || coiled || inSoup || capture?.captureStyle === 'hug' || divingWithCaptor;
       if (capture?.sarcophagus) drawSarcophagus(renderer, fighter, progress);
       if (divingWithCaptor?.underwater || (progress >= 1 && !staysVisible)) {
         if (!clone) tagPoints.push(null);
@@ -106,12 +114,16 @@ export class Graphics {
       const pulledToMouth = capture?.type === 'gangarGulp' || capture?.gulpSpit;
       const shrink = capture?.sarcophagus || staysVisible ? 0 : pulledToMouth ? progress : Math.pow(progress, 3);
       const standingSize = bodySize(fighter, match);
-      const size = standingSize * (1 - shrink * .93);
+      const size = standingSize * (1 - (inSoup ? .47 * progress : shrink * .93));
       const crushed = crushedTime(fighter, match);
       const heightScale = crushed ? 1 - .82 * Math.min(1, crushed / (definition.deckCrush.duration * .67)) : 1;
+      const trip = fighter.trip;
+      const tilt = trip && match.time > trip.until
+        ? smoothStep(Math.min(1, (trip.at - match.time) / .11)) * smoothStep(Math.min(1, (match.time - trip.until) / .16))
+        : 0;
       const drawY = fighter.y + (divingWithCaptor?.shift ?? 0);
       if (!clone) tagPoints.push(ownDive?.underwater ? null : {
-        label: renderer.project(fighter.x, drawY + 3.94 * size * heightScale, .5),
+        label: renderer.project(fighter.x, drawY + (3.94 - 1.77 * tilt) * size * heightScale, .5),
         body: renderer.project(fighter.x, drawY + 1.55 * size * heightScale, .5),
       });
       if (!fighter.stocks || fighter.respawn > 0) continue;
@@ -156,8 +168,14 @@ export class Graphics {
         : () => drawCharacter(renderer, model, [fighter.x + sway * .15, drawY + bounce, depth], poseTime, options);
       if (crushed) {
         renderer.withModelTransform(transform([0, fighter.y * (1 - heightScale), 0], [1, heightScale, 1], zero), drawModel);
+      } else if (tilt) {
+        const pivot = transform([fighter.x, drawY + tilt * .38 * size, depth], one, [0, 0, -trip.facing * tilt * 1.44]);
+        const atOrigin = transform([-fighter.x, -drawY, -depth], one, zero);
+        renderer.withModelTransform(multiply(pivot, atOrigin), drawModel);
       } else drawModel();
+      if (fighter.attack?.captureStyle === 'soup') drawSoupPot(renderer, [fighter.x, fighter.y, depth], fighter.attack, poseTime);
       if (capeWrapped) drawCapeWrap(renderer, [fighter.x, fighter.y, depth], size, progress, poseTime);
+      if (coiled) drawConstriction(renderer, [fighter.x, drawY, depth], size, bodyHalfWidth(fighter, size), progress, poseTime, capture.facing);
       const bound = boundTime(fighter, match);
       if (bound > 0) {
         if (fighter.boundStyle === 'serpents') drawSerpentBind(renderer, [fighter.x, fighter.y, depth], size, poseTime);
@@ -165,6 +183,7 @@ export class Graphics {
         else drawBoundWrap(renderer, [fighter.x, fighter.y, depth], fighter.fighter, size, bound);
       }
       if (frozen) drawIce(renderer, [fighter.x, fighter.y, depth], size, frozen);
+      if (fighter.burn) drawBurn(renderer, [fighter.x, drawY, depth], size, poseTime);
       if (fighter.poison) {
         for (let i = 0; i < 3; i++) {
           const phase = ((dance?.elapsed ?? time) * 1.35 + i / 3) % 1;
@@ -172,7 +191,7 @@ export class Graphics {
             [.12, .17, .12], '#a1ed77', [0, phase * TAU, i], .76, 1 - phase);
         }
       }
-      const top = fighter.y + 3.53 * size * heightScale;
+      const top = fighter.y + (3.53 - 1.77 * tilt) * size * heightScale;
       if (star?.holder === fighter) renderer.object('star', [fighter.x, top, .5], [.52, .52, .4], '#ffdb70', [0, Math.sin(time * 3) * .45, 0], .92);
       else renderer.object('gem', [fighter.x, top, .5], clone ? [.22, .2, .18] : [.36, .33, .27], fighter.team === 'enemies' ? enemyColor : playerColors[fighter.slot], [0, time, Math.PI], .95);
       if (sleeping) drawSleep(renderer, fighter, top, size, time);

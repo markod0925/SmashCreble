@@ -13,6 +13,7 @@ export function move(player, input, dt, match) {
   player.dodge = Math.max(0, player.dodge - dt);
   player.landing = Math.max(0, player.landing - dt);
   player.stagger = Math.max(0, player.stagger - dt);
+  if (player.trip && match.time <= player.trip.until) player.trip = null;
   if (frozenTime(player, match)) {
     player.vx = 0;
     player.vy = 0;
@@ -80,7 +81,7 @@ export function move(player, input, dt, match) {
   player.vy = Math.max(-25, player.vy - dt * rules.gravity);
   player.y += player.vy * dt;
   landOnPlatform(player, from, arena);
-  if (free) grabLedge(player, input, from, match);
+  if (free) grabLedge(player, input, match);
   return from;
 }
 

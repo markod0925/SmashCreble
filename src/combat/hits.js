@@ -65,6 +65,7 @@ export function strike(attacker, victim, hit, match) {
   }
   const launch = Math.min(hit.maxLaunch ?? Infinity, (force + victim.damage * 0.145) * attacker.fighter.power / victim.fighter.weight);
   if (interruptAttack(victim)) {
+    victim.trip = null;
     if (hit.bindDuration) {
       if (!boundTime(victim, match)) {
         victim.boundUntil = match.time - hit.bindDuration;
@@ -78,6 +79,11 @@ export function strike(attacker, victim, hit, match) {
       if (!frozenTime(victim, match)) freezeFighter(victim, match, hit.freezeDuration);
     } else if (hit.stagger) {
       victim.stagger = Math.max(victim.stagger, hit.stagger);
+    } else if (hit.tripDuration) {
+      victim.trip = { at: match.time, until: match.time - hit.tripDuration, facing: Math.sign(x) || attacker.facing };
+      victim.hitstun = Math.max(victim.hitstun, hit.tripDuration);
+      victim.vx = x * launch * .49;
+      if (!victim.grounded) victim.vy = Math.min(victim.vy, -5.3);
     } else if (!hit.stationary) {
       victim.vx = x * launch;
       victim.vy = y * launch + lift;

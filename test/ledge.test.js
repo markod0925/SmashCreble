@@ -18,9 +18,9 @@ function step(match, input) {
   tickMatch(match, input ? new Map([[0, { x: 0, y: 0, ...input }]]) : new Map());
 }
 
-function approachEdge(player, platform, inward) {
+function approachEdge(player, platform, inward, gap = .6, below = 1.8) {
   const edge = inward > 0 ? platform.left : platform.right;
-  Object.assign(player, { grounded: null, x: edge - .6 * inward, y: platformHeight(platform, edge) - 1.8,
+  Object.assign(player, { grounded: null, x: edge - gap * inward, y: platformHeight(platform, edge) - below,
     vx: 0, vy: -2, jumps: 0, recovered: true });
 }
 
@@ -50,6 +50,49 @@ test('a fighter with no jumps can grab either edge and jump back onto a rotating
   }
 });
 
+test('main deck grabs reach farther out and down and still work just inside the lip', () => {
+  for (const arena of arenas) {
+    for (const [gap, below] of [[1.8, 3.25], [-.42, 1.4]]) {
+      for (const inward of [1, -1]) {
+        const match = begin(arena);
+        const [player] = match.fighters;
+        const [deck] = match.arena.platforms;
+        approachEdge(player, deck, inward, gap, below);
+        step(match, { x: inward });
+        assert.equal(player.ledge?.platform, deck, arena.name);
+        assert.equal(player.stocks, rules.stocks);
+      }
+    }
+  }
+});
+
+test('a fighter falls past an intermediate platform without grabbing it', () => {
+  const match = begin();
+  const [player] = match.fighters;
+  const [deck, raised] = match.arena.platforms;
+  approachEdge(player, raised, -1);
+  step(match, { x: -1 });
+  assert.equal(player.ledge, null);
+  assert.ok(player.vy < 0);
+  for (let i = 0; !player.grounded && i < 1 / rules.step; i++) step(match);
+  assert.equal(player.grounded, deck);
+});
+
+test('a main platform can only be grabbed at its edge over the pit', () => {
+  const [layout] = defaultArena.platforms;
+  const lower = { id: 'lower', left: layout.left - 4, right: layout.left, y: -4, main: true };
+  const match = begin({ ...defaultArena, platforms: [layout, lower] });
+  const [player] = match.fighters;
+  const [deck] = match.arena.platforms;
+  approachEdge(player, deck, 1);
+  step(match, { x: 1 });
+  assert.equal(player.ledge, null);
+  assert.ok(player.vy < 0);
+  approachEdge(player, deck, -1);
+  step(match, { x: -1 });
+  assert.equal(player.ledge?.platform, deck);
+});
+
 test('letting go and being hit both release a grab without granting another grab in midair', () => {
   for (const hit of [false, true]) {
     const match = begin();
@@ -73,11 +116,11 @@ test('letting go and being hit both release a grab without granting another grab
 test('a platform that disappears releases its hanger and a released fighter can cross the blast boundary', () => {
   const match = begin();
   const [player] = match.fighters;
-  const [, raised] = match.arena.platforms;
-  approachEdge(player, raised, -1);
+  const [deck] = match.arena.platforms;
+  approachEdge(player, deck, -1);
   step(match, { x: -1 });
-  assert.equal(player.ledge?.platform, raised);
-  raised.inactive = true;
+  assert.equal(player.ledge?.platform, deck);
+  deck.inactive = true;
   step(match);
   assert.equal(player.ledge, null);
   const { side, bottom } = defaultArena.bounds;
